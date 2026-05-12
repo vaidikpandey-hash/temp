@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guardian Ledger — Docs</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --panel: #111827;
+      --panel-2: #1a2030;
+      --border: #243049;
+      --ink: #e6edf3;
+      --ink-dim: #aab4c4;
+      --muted: #7a869a;
+      --accent: #7aa2ff;
+      --accent-2: #5eead4;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --code-bg: #0f1422;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fb;
+        --panel: #ffffff;
+        --panel-2: #f1f3f8;
+        --border: #e2e6ee;
+        --ink: #1a2030;
+        --ink-dim: #4b5566;
+        --muted: #6b7280;
+        --accent: #2563eb;
+        --accent-2: #0d9488;
+        --warn: #b45309;
+        --bad: #b91c1c;
+        --code-bg: #f1f3f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+    /* Sidebar */
+    nav.sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+      margin: 0 0 4px 0;
+    }
+    .brand small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    nav .group {
+      margin-top: 22px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    nav a {
+      display: block;
+      padding: 6px 10px;
+      color: var(--ink-dim);
+      text-decoration: none;
+      font-size: 13.5px;
+      border-radius: 6px;
+      transition: background .15s, color .15s;
+    }
+    nav a:hover { background: var(--panel-2); color: var(--ink); }
+    nav a.active { background: var(--panel-2); color: var(--accent); }
+
+    /* Main */
+    main { padding: 32px 56px 80px; max-width: 1100px; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+    h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 17px; margin: 24px 0 8px; color: var(--ink); }
+    p, li { line-height: 1.65; color: var(--ink-dim); }
+    p strong, li strong { color: var(--ink); }
+    .lede { font-size: 16.5px; color: var(--ink-dim); margin: 6px 0 14px; }
+    .stamp {
+      display: inline-block;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      border: 1px solid var(--border);
+    }
+    .pill.warn { color: var(--warn); border-color: var(--warn); }
+    .pill.bad  { color: var(--bad);  border-color: var(--bad); }
+    .pill.ok   { color: var(--accent-2); border-color: var(--accent-2); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      background: var(--code-bg);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 0.92em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      border: 1px solid var(--border);
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    pre code { background: transparent; border: 0; padding: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--ink); font-weight: 600; background: var(--panel-2); }
+    tr td:first-child { color: var(--ink); font-weight: 500; }
+
+    .mermaid {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 14px 0 22px;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--panel-2);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout.warn { border-left-color: var(--warn); }
+    .callout.bad  { border-left-color: var(--bad); }
+
+    section { scroll-margin-top: 16px; }
+    section + section { margin-top: 12px; }
+
+    footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 880px) {
+      body { grid-template-columns: 1fr; }
+      nav.sidebar { position: static; height: auto; }
+      main { padding: 24px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="brand">
+    Guardian Ledger
+    <small>BuzzSB2 Audit Desk — Docs</small>
+  </div>
+
+  <div class="group">Surface</div>
+  <a href="#overview">Overview</a>
+  <a href="#stack">Tech stack</a>
+  <a href="#run">Run it locally</a>
+
+  <div class="group">Integration</div>
+  <a href="#system-context">System context</a>
+  <a href="#hot-path">Hot path (sequence)</a>
+  <a href="#component-map">Component map</a>
+  <a href="#status-rollup">Status rollup</a>
+
+  <div class="group">Functional</div>
+  <a href="#components">Component areas</a>
+  <a href="#schema">Database schema (ER)</a>
+  <a href="#edge-functions">Edge functions</a>
+
+  <div class="group">Parametric</div>
+  <a href="#config">Config & environment</a>
+  <a href="#tuning">Tuning knobs</a>
+
+  <div class="group">Decisions</div>
+  <a href="#adrs">ADRs</a>
+
+  <div class="group">Health</div>
+  <a href="#gaps">Known gaps</a>
+</nav>
+
+<main>
+  <section id="overview">
+    <h1>Guardian Ledger — BuzzSB2 Audit Desk</h1>
+    <span class="stamp">Last reviewed: 2026-05</span>
+    <p class="lede">
+      AI-assisted compliance review tool for the <strong>Texas SB2 Education Savings Account (ESA)</strong> program. Reviewers in the Education Audit Office (EAO) triage two streams of evidence — application documents and reimbursement transactions — through a shared pipeline: vision OCR → classification → field extraction → deterministic validation rules → AI reviewer-assist → human accept / reject / needs-info. The AI never auto-decides; every decision is snapshotted into an append-only audit trail.
+    </p>
+    <div class="callout warn">
+      <strong>Status — internal demo / pre-pilot.</strong>
+      <span class="pill bad">RLS USING(true)</span>
+      <span class="pill bad">verify_jwt = false</span>
+      Do not point this build at real applicant data without first executing the reversal plan in
+      <a href="docs/decisions/0004-permissive-rls-demo.md">ADR-0004</a>.
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Tech stack</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>What's there</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>Vite + React 18 + TypeScript, Tailwind + shadcn/ui (Radix), React Router 6, TanStack Query, react-hook-form + zod, recharts, lucide-react icons.</td></tr>
+        <tr><td>Backend</td><td>Supabase — Postgres + Auth + Storage + Deno Edge Functions.</td></tr>
+        <tr><td>AI</td><td>Lovable AI Gateway → <code>google/gemini-2.5-flash</code> for vision OCR + structured extraction and reviewer-assist narrative. One secret: <code>LOVABLE_API_KEY</code> on the edge runtime.</td></tr>
+        <tr><td>Local dev</td><td>Bundled Supabase CLI at <code>.bin/supabase.exe</code> brings up Postgres (54322) + API (54321) + Studio (54323) + Inbucket (54324). Vite on 8080.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="run">
+    <h2>Run it locally</h2>
+    <p>Prerequisites: Docker Desktop, Node 18+ (or Bun), the bundled Supabase CLI.</p>
+<pre><code># 1. Bring up Postgres + Auth + Storage + Edge Functions
+./.bin/supabase.exe start
+
+# 2. Install JS deps
+npm install
+
+# 3. Start Vite
+npm run dev                     # http://localhost:8080
+
+# 4. Provide the one required secret before AI works
+supabase secrets set LOVABLE_API_KEY=lov_xxxxxxxxxxxxxxxx
+</code></pre>
+    <p><code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> have local-dev fallbacks, so an empty <code>.env</code> works against the local stack.</p>
+  </section>
+
+  <section id="system-context">
+    <h2>System context</h2>
+    <p>Guardian Ledger is a single-page React app talking to a Supabase backend. Edge Functions are the only thing that touches the external AI provider — the browser never holds the AI API key.</p>
+    <div class="mermaid">
+flowchart LR
+    Reviewer([Reviewer / EAO staff])
+    Browser["React SPA<br/>Vite + React 18"]
+
+    subgraph Supabase["Supabase Project"]
+        PG[("Postgres<br/>+ RLS")]
+        Auth["GoTrue Auth"]
+        Stor["Storage<br/>'documents' bucket"]
+        EF1[["process-document"]]
+        EF2[["ai-reviewer-assist"]]
+        Seed[["seed-* functions"]]
+    end
+
+    Gateway["Lovable AI Gateway<br/>google/gemini-2.5-flash"]
+
+    Reviewer --> Browser
+    Browser <-->|"signIn / session"| Auth
+    Browser <-->|"select / insert / update"| PG
+    Browser <-->|"upload / download"| Stor
+    Browser -->|"invoke"| EF1
+    Browser -->|"invoke"| EF2
+    Browser -->|"invoke (demo only)"| Seed
+
+    EF1 --> Stor
+    EF1 --> Gateway
+    EF1 --> PG
+    EF2 --> Gateway
+    </div>
+    <p><strong>What to look at first:</strong> the browser is the orchestrator. It uploads to Storage, inserts a <code>documents</code> row, then itself invokes <code>process-document</code> and waits. Edge functions are stateless workers, not a queue.</p>
+  </section>
+
+  <section id="hot-path">
+    <h2>Hot path — uploading and reviewing a document</h2>
+    <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor R as Reviewer
+    participant SPA as React app
+    participant ST as Storage (documents)
+    participant DB as Postgres
+    participant PD as process-document EF
+    participant AR as ai-reviewer-assist EF
+    participant AI as Lovable AI Gateway
+
+    R->>SPA: choose file in /documents
+    SPA->>ST: upload to uploads/{ts}_{name}
+    SPA->>DB: INSERT into documents (pending)
+    SPA->>SPA: base64-encode the file
+    SPA->>PD: invoke process-document
+    PD->>DB: UPDATE processing_status='processing'
+    PD->>AI: chat.completions w/ image
+    AI-->>PD: JSON (ocr, doc_type, fields, flags)
+    PD->>PD: run validation rules
+    PD->>DB: UPDATE document + status='completed'
+    PD-->>SPA: ProcessingResult
+    SPA->>SPA: navigate to /document-review
+    R->>SPA: open review
+    SPA->>AR: invoke ai-reviewer-assist
+    AR->>AI: chat.completions (text)
+    AI-->>AR: { summary, recommendation, draft note }
+    AR-->>SPA: AIAssistResult
+    R->>SPA: accept / reject / needs_info
+    SPA->>DB: INSERT document_decisions + UPDATE document
+    SPA->>DB: INSERT audit_log
+    SPA->>SPA: updateApplicationStatus(appId)
+    SPA->>DB: UPDATE applications.status
+    </div>
+    <div class="callout">
+      <strong>Things to notice.</strong>
+      <ul>
+        <li>The SPA — not a worker — orchestrates the AI call. If the tab closes mid-call, the row is stuck at <code>processing_status='processing'</code>. No reaper.</li>
+        <li><code>process-document</code> uses a <strong>service-role</strong> key and bypasses RLS. Only edge functions hold it.</li>
+        <li><code>ai-reviewer-assist</code> is invoked only on the review page, separately and optionally.</li>
+        <li>Decision recording is a sequence of awaits, not a real transaction. See <code>src/services/documentService.ts</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="component-map">
+    <h2>Component map</h2>
+    <div class="mermaid">
+flowchart TB
+    subgraph Routing["Routing & shell"]
+        App["App.tsx<br/>QueryClient + AuthProvider"]
+        ML["MainLayout<br/>Sidebar + Header + Outlet"]
+        PR["ProtectedRoute"]
+    end
+
+    subgraph Pages["Pages — one per route"]
+        Dash["Dashboard"]
+        Apps["Applications"]
+        Docs["Documents list"]
+        DR["DocumentReview"]
+        Tx["Transactions"]
+        AS["AuditSampling"]
+        Prov["Providers"]
+        Rep["Reports"]
+        AuthP["Auth"]
+        Stubs["Admin / EmailIntake /<br/>BulkUpload — stubs"]
+    end
+
+    subgraph Services["Services layer"]
+        DS["documentService.ts"]
+        WS["applicationWorkflowService.ts"]
+    end
+
+    subgraph Integ["Integrations"]
+        Cli["supabase/client.ts"]
+        Types["supabase/types.ts<br/>(generated)"]
+    end
+
+    subgraph EF["Edge functions"]
+        PD["process-document"]
+        AR["ai-reviewer-assist"]
+        SD["seed-providers /<br/>seed-transactions /<br/>seed-test-documents"]
+    end
+
+    App --> PR --> ML --> Pages
+    Pages --> DS --> Cli
+    Pages --> WS --> Cli
+    Pages -.invoke.-> EF
+    Cli --> Types
+    DS -.invoke.-> PD
+    DS -.invoke.-> AR
+    </div>
+    <p>A page either talks to Supabase directly (Dashboard, Applications, Transactions, AuditSampling, Providers) or goes through a service module (DocumentReview uses <code>documentService</code>). No Redux/Zustand; React Query is wired in <code>App.tsx</code> but most pages still use plain <code>useState</code> / <code>useEffect</code> against Supabase.</p>
+  </section>
+
+  <section id="status-rollup">
+    <h2>Application status rollup</h2>
+    <p>When any document or transaction changes status, the application's status is recomputed in <code>applicationWorkflowService.updateApplicationStatus()</code>:</p>
+    <div class="mermaid">
+flowchart TD
+    Start["Document or transaction changed"] --> RejDoc{"Any document<br/>rejected?"}
+    RejDoc -- Yes --> Denied["status = denied"]
+    RejDoc -- No --> RejTx{"Any transaction<br/>denied?"}
+    RejTx -- Yes --> Denied
+    RejTx -- No --> NMI{"Any document<br/>needs_more_info?"}
+    NMI -- Yes --> NeedsMore["status = needs_more_info"]
+    NMI -- No --> TxRev{"Any transaction<br/>under_review?"}
+    TxRev -- Yes --> NeedsMore
+    TxRev -- No --> AllOK{"All docs accepted<br/>AND all txns approved<br/>AND nothing pending?"}
+    AllOK -- Yes --> Approved["status = approved"]
+    AllOK -- No --> Review["status = under_review"]
+    </div>
+    <p>This rollup is application-side rather than a DB trigger — the frontend can show progress reasoning and logic lives in one place. Trade-off: two simultaneous decisions can race (see <a href="docs/decisions/0003-human-in-the-loop.md">ADR-0003</a>).</p>
+  </section>
+
+  <section id="components">
+    <h2>Component areas</h2>
+    <p>One Markdown doc per area under <a href="docs/components/">docs/components/</a>:</p>
+    <table>
+      <thead><tr><th>Area</th><th>What it covers</th></tr></thead>
+      <tbody>
+        <tr><td><a href="docs/components/frontend-app.md">frontend-app</a></td><td>Route table, layout shell, ProtectedRoute, providers.</td></tr>
+        <tr><td><a href="docs/components/auth.md">auth</a></td><td>Supabase Auth wiring, useAuth context, RLS caveats.</td></tr>
+        <tr><td><a href="docs/components/dashboard.md">dashboard</a></td><td>Metric tiles, auto-refreshing KPIs, recent activity.</td></tr>
+        <tr><td><a href="docs/components/applications.md">applications</a></td><td>Application intake, list, filters, status rollup.</td></tr>
+        <tr><td><a href="docs/components/documents.md">documents</a></td><td>Document list, doc-type taxonomy, upload UX.</td></tr>
+        <tr><td><a href="docs/components/document-review.md">document-review</a></td><td>Viewer + AI panels + rules sidebar — the core reviewer screen.</td></tr>
+        <tr><td><a href="docs/components/transactions.md">transactions</a></td><td>Receipt review — same pipeline applied to reimbursements.</td></tr>
+        <tr><td><a href="docs/components/audit-sampling.md">audit-sampling</a></td><td>Statutory 10% random-sample audit batches.</td></tr>
+        <tr><td><a href="docs/components/providers.md">providers</a></td><td>Schools, vendors, tutors and their compliance checklists.</td></tr>
+        <tr><td><a href="docs/components/reports.md">reports</a></td><td>KPI rollups and exportable reports.</td></tr>
+        <tr><td><a href="docs/components/services.md">services</a></td><td>Thin API layer over the Supabase client.</td></tr>
+        <tr><td><a href="docs/components/edge-functions.md">edge-functions</a></td><td><code>process-document</code>, <code>ai-reviewer-assist</code>, seeders.</td></tr>
+        <tr><td><a href="docs/components/database.md">database</a></td><td>Schema tour — see ER diagram below.</td></tr>
+        <tr><td><a href="docs/components/ancillary-pages.md">ancillary-pages</a></td><td>Admin / EmailIntake / BulkUpload — stubs today.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="schema">
+    <h2>Database schema (ER)</h2>
+    <div class="mermaid">
+erDiagram
+    APPLICATIONS ||--o{ DOCUMENTS : has
+    APPLICATIONS ||--o{ TRANSACTIONS : has
+    APPLICATIONS ||--|| ELIGIBILITY_CHECKLISTS : has
+    DOCUMENTS ||--o{ DOCUMENT_DECISIONS : "history"
+    TRANSACTIONS }o--o| AUDIT_BATCHES : "selected by"
+    PROVIDERS ||--o{ TRANSACTIONS : "invoices"
+    APPLICATIONS ||--o{ AUDIT_LOG : "logged in"
+    DOCUMENTS ||--o{ AUDIT_LOG : "logged in"
+
+    APPLICATIONS {
+        uuid id PK
+        text application_number UK
+        text child_name
+        date child_dob
+        text parent_name
+        text status
+        text region
+    }
+    DOCUMENTS {
+        uuid id PK
+        uuid application_id FK
+        text file_path
+        text doc_type
+        jsonb extracted_fields
+        jsonb validation_results
+        text processing_status
+        text status
+    }
+    DOCUMENT_DECISIONS {
+        uuid id PK
+        uuid document_id FK
+        text decision
+        text[] reason_codes
+        jsonb ai_assist_snapshot
+        jsonb validation_results_snapshot
+        jsonb extracted_fields_snapshot
+    }
+    TRANSACTIONS {
+        uuid id PK
+        uuid application_id FK
+        uuid provider_id FK
+        numeric amount
+        text status
+        text audit_status
+        uuid audit_batch_id FK
+    }
+    AUDIT_BATCHES {
+        uuid id PK
+        int sample_size
+        numeric sample_percentage
+        bigint random_seed
+        text region
+    }
+    PROVIDERS {
+        uuid id PK
+        text name
+        jsonb compliance_checklist
+    }
+    ELIGIBILITY_CHECKLISTS {
+        uuid id PK
+        uuid application_id FK
+        jsonb items
+    }
+    AUDIT_LOG {
+        uuid id PK
+        text action
+        text entity_type
+        uuid entity_id
+        jsonb details
+    }
+    </div>
+    <p>Source of truth: <a href="supabase/migrations/">supabase/migrations/</a>. Schema details in <a href="docs/components/database.md">components/database.md</a>; column-level reference in <a href="docs/reference/database-schema.md">reference/database-schema.md</a>.</p>
+  </section>
+
+  <section id="edge-functions">
+    <h2>Edge functions</h2>
+    <table>
+      <thead><tr><th>Function</th><th>Triggered by</th><th>What it does</th><th>DB writes?</th></tr></thead>
+      <tbody>
+        <tr><td><code>process-document</code></td><td>SPA after upload</td><td>Vision OCR → classify → extract → run validation rules.</td><td>Yes (service-role)</td></tr>
+        <tr><td><code>ai-reviewer-assist</code></td><td>SPA on review screen</td><td>Narrative summary + recommendation + draft audit note.</td><td>No</td></tr>
+        <tr><td><code>seed-providers</code></td><td>Demo / dev</td><td>Insert sample providers.</td><td>Yes</td></tr>
+        <tr><td><code>seed-transactions</code></td><td>Demo / dev</td><td>Insert sample reimbursement transactions.</td><td>Yes</td></tr>
+        <tr><td><code>seed-test-documents</code></td><td>Demo / dev</td><td>Insert sample documents with extracted fields.</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      All functions have <code>verify_jwt = false</code> in <code>supabase/config.toml</code>. Reverse before pilot — see <a href="docs/decisions/0004-permissive-rls-demo.md">ADR-0004</a>.
+    </div>
+  </section>
+
+  <section id="config">
+    <h2>Config & environment</h2>
+    <table>
+      <thead><tr><th>Key</th><th>Where</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>LOVABLE_API_KEY</code></td><td>Edge runtime secret</td><td>Required. Browser never sees it.</td></tr>
+        <tr><td><code>VITE_SUPABASE_URL</code></td><td>Browser env</td><td>Has local-dev fallback.</td></tr>
+        <tr><td><code>VITE_SUPABASE_PUBLISHABLE_KEY</code></td><td>Browser env</td><td>Has local-dev fallback.</td></tr>
+        <tr><td>Edge auth</td><td><code>supabase/config.toml</code></td><td><code>verify_jwt = false</code> for all functions (demo).</td></tr>
+        <tr><td>RLS</td><td>Migrations</td><td>Every table policy is <code>USING (true)</code> (demo).</td></tr>
+      </tbody>
+    </table>
+    <p>Full list: <a href="docs/reference/environment.md">reference/environment.md</a> and <a href="docs/reference/configuration.md">reference/configuration.md</a>.</p>
+  </section>
+
+  <section id="tuning">
+    <h2>Tuning knobs</h2>
+    <table>
+      <thead><tr><th>Knob</th><th>Default</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Max upload size</td><td>50 MB</td><td>First migration, <code>documents</code> bucket.</td></tr>
+        <tr><td>Allowed mime types</td><td>PDF, JPEG, PNG, WEBP, TIFF</td><td>First migration.</td></tr>
+        <tr><td>Date-freshness window</td><td>≤ 60 days</td><td><code>process-document</code> validation.</td></tr>
+        <tr><td>Audit sample rate</td><td>10.00 %</td><td><code>audit_batches.sample_percentage</code>.</td></tr>
+        <tr><td>AI model</td><td><code>google/gemini-2.5-flash</code></td><td>Both edge functions.</td></tr>
+      </tbody>
+    </table>
+    <p>Detail and rationale: <a href="docs/reference/tuning.md">reference/tuning.md</a>.</p>
+  </section>
+
+  <section id="adrs">
+    <h2>Architecture Decision Records</h2>
+    <ul>
+      <li><a href="docs/decisions/0001-supabase-as-backend.md">ADR-0001 — Supabase as the backend</a></li>
+      <li><a href="docs/decisions/0002-lovable-ai-gateway.md">ADR-0002 — Lovable AI Gateway for vision + extraction</a></li>
+      <li><a href="docs/decisions/0003-human-in-the-loop.md">ADR-0003 — Human-in-the-loop, AI is advisory only</a></li>
+      <li><a href="docs/decisions/0004-permissive-rls-demo.md">ADR-0004 — Permissive RLS for demo (with reversal plan)</a></li>
+    </ul>
+  </section>
+
+  <section id="gaps">
+    <h2>Known gaps</h2>
+    <ul>
+      <li><strong>No background processing.</strong> If the browser tab closes during <code>process-document</code>, the row sits in <code>processing_status='processing'</code>. No reaper.</li>
+      <li><strong>No row-level access control by application or region.</strong> Any authenticated (or anon) user can read any row.</li>
+      <li><strong>Sidebar badge counts are hardcoded</strong> (<code>47</code>, <code>23</code>) — see <code>src/components/layout/Sidebar.tsx</code> line 30.</li>
+      <li><strong>"10% random" audit sampling is not random</strong> — currently <code>.limit(sampleSize)</code> with no <code>ORDER BY random()</code>.</li>
+      <li><strong>Provider aggregates are snapshots</strong>, not live: <code>total_transactions</code> / <code>total_amount</code> set at seed time.</li>
+      <li><strong>React Query is wired but mostly unused.</strong> Most pages still do <code>useEffect</code> + <code>useState</code> + direct <code>supabase.from(...)</code>.</li>
+      <li><strong>Mock data still in <code>src/data/mockData.ts</code></strong> for some legacy UI — scaffolding, not source of truth.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Rendered locally with <a href="https://mermaid.js.org/" target="_blank" rel="noopener">Mermaid</a> from a CDN. No build step — just open this file in a browser. Source documentation lives in <a href="docs/">docs/</a>.
+  </footer>
+</main>
+
+<script>
+  // Initialise Mermaid with a theme matched to the current colour scheme.
+  const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: isDark ? 'dark' : 'default',
+    securityLevel: 'loose',
+    flowchart: { htmlLabels: true, curve: 'basis' },
+    sequence: { showSequenceNumbers: false, mirrorActors: false, useMaxWidth: true }
+  });
+
+  // Highlight the active sidebar link on scroll.
+  const sections = document.querySelectorAll('main section[id]');
+  const links = document.querySelectorAll('nav.sidebar a');
+  const byHref = {};
+  links.forEach(a => byHref[a.getAttribute('href')] = a);
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.classList.remove('active'));
+      const a = byHref['#' + e.target.id];
+      if (a) a.classList.add('active');
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
