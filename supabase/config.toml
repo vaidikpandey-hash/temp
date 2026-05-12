@@ -1,0 +1,16 @@
+project_id = "hrhqighzfigqirfbgubq"
+
+[functions.process-document]
+verify_jwt = false
+
+[functions.ai-reviewer-assist]
+verify_jwt = false
+
+[functions.seed-test-documents]
+verify_jwt = false
+
+[functions.seed-transactions]
+verify_jwt = false
+
+[functions.seed-providers]
+verify_jwt = false

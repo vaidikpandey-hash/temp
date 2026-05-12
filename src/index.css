@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Government-friendly color palette */
+    --background: 220 20% 97%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    /* Deep navy - primary government blue */
+    --primary: 215 50% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Steel blue - secondary */
+    --secondary: 214 25% 90%;
+    --secondary-foreground: 215 50% 23%;
+
+    /* Muted backgrounds */
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Teal accent */
+    --accent: 195 60% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive/denied */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --success: 145 60% 35%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 50%;
+    --warning-foreground: 30 100% 10%;
+    --info: 205 80% 45%;
+    --info-foreground: 0 0% 100%;
+
+    /* Gold/amber for highlights */
+    --gold: 43 80% 50%;
+    --gold-foreground: 30 100% 10%;
+
+    --border: 220 15% 85%;
+    --input: 220 15% 85%;
+    --ring: 215 50% 23%;
+
+    --radius: 0.375rem;
+
+    /* Sidebar - darker navy */
+    --sidebar-background: 215 55% 18%;
+    --sidebar-foreground: 220 20% 92%;
+    --sidebar-primary: 195 60% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 45% 25%;
+    --sidebar-accent-foreground: 220 20% 92%;
+    --sidebar-border: 215 40% 25%;
+    --sidebar-ring: 195 60% 55%;
+    --sidebar-muted: 215 30% 35%;
+
+    /* Document viewer */
+    --doc-viewer-bg: 220 15% 12%;
+    --doc-viewer-toolbar: 220 20% 18%;
+
+    /* Confidence indicators */
+    --confidence-high: 145 60% 40%;
+    --confidence-medium: 38 90% 50%;
+    --confidence-low: 0 70% 50%;
+
+    /* Decision readiness */
+    --readiness-ready: 145 60% 40%;
+    --readiness-partial: 38 90% 50%;
+    --readiness-incomplete: 0 70% 50%;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 220 15% 92%;
+
+    --card: 220 25% 14%;
+    --card-foreground: 220 15% 92%;
+
+    --popover: 220 25% 14%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 195 60% 55%;
+    --primary-foreground: 220 30% 10%;
+
+    --secondary: 220 20% 22%;
+    --secondary-foreground: 220 15% 92%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 195 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 195 60% 55%;
+
+    --sidebar-background: 220 30% 8%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 195 60% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 25% 15%;
+    --sidebar-accent-foreground: 220 15% 85%;
+    --sidebar-border: 220 25% 18%;
+    --sidebar-ring: 195 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Source Sans 3', 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Government-style card */
+  .gov-card {
+    @apply bg-card rounded-lg border border-border shadow-sm;
+  }
+
+  /* Status badges */
+  .status-approved {
+    @apply bg-success/10 text-success border border-success/20;
+  }
+
+  .status-denied {
+    @apply bg-destructive/10 text-destructive border border-destructive/20;
+  }
+
+  .status-pending {
+    @apply bg-warning/10 text-warning border border-warning/20;
+  }
+
+  .status-review {
+    @apply bg-info/10 text-info border border-info/20;
+  }
+
+  /* Confidence indicators */
+  .confidence-high {
+    @apply text-success;
+  }
+
+  .confidence-medium {
+    @apply text-warning;
+  }
+
+  .confidence-low {
+    @apply text-destructive;
+  }
+
+  /* Readiness indicator */
+  .readiness-ready {
+    @apply bg-success text-success-foreground;
+  }
+
+  .readiness-partial {
+    @apply bg-warning text-warning-foreground;
+  }
+
+  .readiness-incomplete {
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  /* Document viewer styles */
+  .doc-viewer {
+    @apply bg-[hsl(var(--doc-viewer-bg))] rounded-lg;
+  }
+
+  .doc-viewer-toolbar {
+    @apply bg-[hsl(var(--doc-viewer-toolbar))] border-b border-white/10;
+  }
+
+  /* Sidebar navigation item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sidebar-foreground/80 
+           hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors;
+  }
+
+  .nav-item-active {
+    @apply bg-sidebar-accent text-sidebar-primary font-medium;
+  }
+
+  /* Data table styles */
+  .data-table-header {
+    @apply bg-muted/50 text-muted-foreground font-medium text-xs uppercase tracking-wider;
+  }
+
+  /* Metric tile */
+  .metric-tile {
+    @apply gov-card p-5 flex flex-col gap-2;
+  }
+
+  .metric-value {
+    @apply text-3xl font-bold text-foreground;
+  }
+
+  .metric-label {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* AI assist panel */
+  .ai-assist-panel {
+    @apply bg-gradient-to-br from-accent/5 to-primary/5 border border-accent/20 rounded-lg;
+  }
+
+  /* Checklist item */
+  .checklist-item {
+    @apply flex items-start gap-3 p-2 rounded hover:bg-muted/50 transition-colors;
+  }
+
+  .checklist-complete {
+    @apply text-success;
+  }
+
+  .checklist-incomplete {
+    @apply text-muted-foreground;
+  }
+
+  /* Mismatch flag */
+  .mismatch-flag {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 bg-destructive/10 text-destructive 
+           text-xs font-medium rounded border border-destructive/20;
+  }
+
+  /* Field extraction display */
+  .extracted-field {
+    @apply flex justify-between items-start py-2 border-b border-border/50 last:border-0;
+  }
+
+  .extracted-field-label {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .extracted-field-value {
+    @apply text-sm font-medium text-foreground text-right;
+  }
+
+  /* Queue item */
+  .queue-item {
+    @apply gov-card p-4 hover:shadow-md transition-shadow cursor-pointer;
+  }
+
+  /* Toolbar button */
+  .toolbar-btn {
+    @apply p-2 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+}

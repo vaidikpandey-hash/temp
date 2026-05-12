@@ -1,0 +1,2035 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardian Ledger â€” Documentation</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #0f1115;
+  --bg-alt: #161922;
+  --panel: #1b1f2a;
+  --fg: #e6e9ef;
+  --fg-mute: #9aa3b2;
+  --border: #2a2f3a;
+  --accent: #7aa2ff;
+  --accent-soft: rgba(122,162,255,0.15);
+  --code-bg: #0c0e13;
+  --warn: #f6b352;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f6f7f9;
+    --panel: #ffffff;
+    --fg: #1c1f26;
+    --fg-mute: #5a6270;
+    --border: #e3e6ec;
+    --accent: #2a5fdc;
+    --accent-soft: rgba(42,95,220,0.10);
+    --code-bg: #f3f5f9;
+    --warn: #b86b1a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+  font-family: 'Inter','Source Sans 3','Segoe UI',system-ui,sans-serif;
+  font-size: 15px; line-height: 1.6; }
+body { display: flex; height: 100vh; overflow: hidden; }
+aside.sidebar {
+  width: 280px; flex-shrink: 0; background: var(--bg-alt); border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 18px 14px;
+}
+aside.sidebar h1 { font-size: 14px; margin: 4px 6px 16px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-mute); }
+.nav-group { margin-bottom: 18px; }
+.nav-group-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-mute); padding: 4px 8px; margin-bottom: 4px; }
+.nav-link { display: block; padding: 6px 10px; border-radius: 6px; color: var(--fg); text-decoration: none; font-size: 14px; }
+.nav-link:hover { background: var(--accent-soft); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+main { flex: 1; overflow-y: auto; padding: 36px 56px 96px; max-width: none; }
+main .content { max-width: 880px; margin: 0 auto; }
+h1,h2,h3,h4 { line-height: 1.25; }
+h1 { font-size: 28px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h2 { font-size: 22px; margin-top: 36px; }
+h3 { font-size: 17px; margin-top: 28px; color: var(--fg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a.source-link { color: var(--warn); }
+a.source-link::after { content: ' â†—'; font-size: 11px; opacity: .7; }
+blockquote { border-left: 3px solid var(--accent); padding: 4px 14px; color: var(--fg-mute); margin: 16px 0; background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono','Fira Code',Consolas,monospace; font-size: 0.88em; }
+pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+pre code { background: transparent; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; text-align: left; }
+th { background: var(--bg-alt); }
+hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+ul, ol { padding-left: 22px; }
+.mermaid { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 16px 0; }
+.crumb { font-size: 12px; color: var(--fg-mute); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.toc-mobile { display: none; }
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  aside.sidebar { width: 100%; height: 200px; }
+  main { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h1>Guardian Ledger</h1>
+  <div class="nav-group">
+<div class="nav-group-label">Start here</div>
+<a class="nav-link" data-target="README" href="#README">Surface â€” README</a>
+<a class="nav-link" data-target="architecture" href="#architecture">Architecture</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Components</div>
+<a class="nav-link" data-target="components-frontend-app" href="#components-frontend-app">Frontend app shell</a>
+<a class="nav-link" data-target="components-auth" href="#components-auth">Auth</a>
+<a class="nav-link" data-target="components-dashboard" href="#components-dashboard">Dashboard</a>
+<a class="nav-link" data-target="components-applications" href="#components-applications">Applications</a>
+<a class="nav-link" data-target="components-documents" href="#components-documents">Documents list</a>
+<a class="nav-link" data-target="components-document-review" href="#components-document-review">Document Review</a>
+<a class="nav-link" data-target="components-transactions" href="#components-transactions">Transactions</a>
+<a class="nav-link" data-target="components-audit-sampling" href="#components-audit-sampling">Audit Sampling</a>
+<a class="nav-link" data-target="components-providers" href="#components-providers">Providers</a>
+<a class="nav-link" data-target="components-reports" href="#components-reports">Reports</a>
+<a class="nav-link" data-target="components-ancillary-pages" href="#components-ancillary-pages">Ancillary pages</a>
+<a class="nav-link" data-target="components-services" href="#components-services">Services layer</a>
+<a class="nav-link" data-target="components-edge-functions" href="#components-edge-functions">Edge functions</a>
+<a class="nav-link" data-target="components-database" href="#components-database">Database</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Reference</div>
+<a class="nav-link" data-target="reference-configuration" href="#reference-configuration">Configuration</a>
+<a class="nav-link" data-target="reference-environment" href="#reference-environment">Environment & secrets</a>
+<a class="nav-link" data-target="reference-database-schema" href="#reference-database-schema">Database schema</a>
+<a class="nav-link" data-target="reference-tuning" href="#reference-tuning">Tuning knobs</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Decisions (ADRs)</div>
+<a class="nav-link" data-target="decisions-0001" href="#decisions-0001">ADR-0001 â€” Supabase backend</a>
+<a class="nav-link" data-target="decisions-0002" href="#decisions-0002">ADR-0002 â€” AI Gateway</a>
+<a class="nav-link" data-target="decisions-0003" href="#decisions-0003">ADR-0003 â€” Human in the loop</a>
+<a class="nav-link" data-target="decisions-0004" href="#decisions-0004">ADR-0004 â€” Permissive RLS</a>
+</div>
+
+</aside>
+<main>
+  <div class="content">
+    <div class="crumb" id="crumb">Loadingâ€¦</div>
+    <div id="article"></div>
+  </div>
+</main>
+
+<script type="text/markdown" id="src-README">
+# Guardian Ledger â€” BuzzSB2 Audit Desk
+
+> AI-assisted compliance audit platform for the Texas SB2 Education Savings Account (ESA) program.
+
+Reviewers in the Education Audit Office (EAO) use Guardian Ledger to triage two streams of evidence: **application documents** (proof of residency, identity, eligibility) and **reimbursement transactions** (receipts from schools, tutors, curriculum vendors). Every upload is run through a vision-OCR + classification + structured-extraction pipeline, scored against a small set of validation rules, and shown to a reviewer alongside an AI-drafted recommendation. The reviewer decides â€” accept, reject, or needs-info. The AI never auto-decides, and every decision is snapshotted into an append-only audit trail.
+
+**Status:** internal demo / pre-pilot. RLS is intentionally permissive and edge functions are unauthenticated to keep the demo frictionless. Do **not** point this build at real applicant data without first executing the reversal plan in [decisions/0004-permissive-rls-demo.md](#decisions-0004).
+
+Last reviewed: 2026-05
+
+---
+
+## What it does
+
+| Capability | Where it lives |
+|---|---|
+| Application intake, list, filter, status rollup | [components/applications.md](#components-applications) |
+| Document upload, classification, field extraction, validation rules | [components/document-review.md](#components-document-review), [components/documents.md](#components-documents) |
+| Reimbursement transaction review (same pipeline, applied to receipts) | [components/transactions.md](#components-transactions) |
+| Statutory 10% random-sample audit batches | [components/audit-sampling.md](#components-audit-sampling) |
+| Provider compliance tracking (schools, vendors, tutors) | [components/providers.md](#components-providers) |
+| Dashboard auto-refreshing KPIs + KPI reports | [components/dashboard.md](#components-dashboard), [components/reports.md](#components-reports) |
+| Append-only audit trail of every decision and rollup | [components/database.md](#components-database) |
+| Two AI edge functions (extract + reviewer-assist) | [components/edge-functions.md](#components-edge-functions) |
+
+## Tech stack
+
+- **Frontend.** Vite + React 18 + TypeScript, Tailwind + shadcn/ui (Radix primitives), React Router 6, TanStack Query (set up but lightly used), react-hook-form + zod, recharts.
+- **Backend.** Supabase â€” Postgres + Auth + Storage + Edge Functions (Deno).
+- **AI.** Lovable AI Gateway, currently routing to `google/gemini-2.5-flash` for vision OCR + structured extraction and for the reviewer-assist narrative. One secret (`LOVABLE_API_KEY`) on the edge runtime; the browser never holds it.
+- **Local dev.** Bundled Supabase CLI at `.bin/supabase.exe` brings up the Postgres (`54322`) + API (`54321`) + Studio (`54323`) + Inbucket (`54324`) Docker stack. Vite runs on `8080`.
+
+## 60-second tour
+
+```
+src/
+â”œâ”€â”€ main.tsx Â· App.tsx          Mount React, wire providers, declare routes
+â”œâ”€â”€ pages/                      One file per route â€” Dashboard, Applications, DocumentReview, â€¦
+â”œâ”€â”€ components/
+â”‚   â”œâ”€â”€ layout/                 Sidebar + Header + MainLayout shell, ProtectedRoute
+â”‚   â”œâ”€â”€ dashboard/              Metric tiles, charts, recent activity
+â”‚   â”œâ”€â”€ document-review/        Document viewer + AI panels + rules sidebar
+â”‚   â”œâ”€â”€ transactions/           Receipt review panel
+â”‚   â””â”€â”€ ui/                     shadcn/ui primitives (regenerated, not hand-edited)
+â”œâ”€â”€ hooks/useAuth.tsx           Supabase auth context
+â”œâ”€â”€ services/                   Thin API layer over the Supabase client
+â”‚   â”œâ”€â”€ documentService.ts          upload, processDocument, recordDecision, fetchDocuments
+â”‚   â””â”€â”€ applicationWorkflowService  status rollup + dashboard metrics
+â”œâ”€â”€ integrations/supabase/      Generated client + Database types
+â”œâ”€â”€ types/index.ts              Domain types (Application, Document, Transaction, â€¦)
+â””â”€â”€ data/mockData.ts            Legacy scaffolding â€” not the source of truth
+
+supabase/
+â”œâ”€â”€ config.toml                 Edge function settings (verify_jwt = false for demo)
+â”œâ”€â”€ functions/
+â”‚   â”œâ”€â”€ process-document/       Vision OCR â†’ classify â†’ extract â†’ validate (writes to DB)
+â”‚   â”œâ”€â”€ ai-reviewer-assist/     Narrative summary + recommendation (no DB writes)
+â”‚   â””â”€â”€ seed-*                  Three demo data seeders (remove before pilot)
+â””â”€â”€ migrations/                 Schema + RLS, four files
+```
+
+## Run it locally
+
+Prerequisites: Docker Desktop, Node 18+ (or Bun), the bundled Supabase CLI at `.bin/supabase.exe`.
+
+```sh
+# 1. Bring up Postgres + Auth + Storage + Edge Functions
+./.bin/supabase.exe start
+
+# 2. Install JS deps (bun.lock and package-lock.json both exist; either works)
+npm install
+
+# 3. Start Vite
+npm run dev                     # http://localhost:8080
+```
+
+Two Claude Code slash-commands wrap this â€” [/start-server](source:.claude/commands/start-server.md) and [/restart-server](source:.claude/commands/restart-server.md).
+
+You need to provide one secret before the AI pipeline works:
+
+```sh
+supabase secrets set LOVABLE_API_KEY=lov_xxxxxxxxxxxxxxxx
+```
+
+`VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` have local-dev fallbacks so an empty `.env` works against the local stack. See [reference/environment.md](#reference-environment) for the full list.
+
+## How the hot path works
+
+1. Reviewer uploads a document. The browser puts the file in the `documents` bucket and inserts a row.
+2. The browser invokes the `process-document` edge function, which calls Gemini Flash for OCR + classification + field extraction.
+3. The edge function runs deterministic validation rules (name match against the application, address match, date freshness â‰¤60 days, ID expiration, notary required for affidavits), then updates the row.
+4. Reviewer opens the document-review screen. The browser also calls `ai-reviewer-assist`, which produces a recommendation (`LIKELY_ACCEPTABLE` / `LIKELY_REJECT` / `NEEDS_REVIEW`) and a draft audit note.
+5. Reviewer accepts / rejects / asks for more info. The decision is snapshotted into `document_decisions` along with the AI output and validation results the reviewer saw. The application's status is recomputed from all its documents + transactions.
+
+Diagram and step-by-step in [architecture.md](#architecture).
+
+## Things to know before you change something
+
+These came out of the deep dive â€” they're not obvious from reading individual files:
+
+- The SPA, not a worker queue, orchestrates the AI call. If a tab closes mid-processing, the document is stuck at `processing_status='processing'`. There is no reaper.
+- Sidebar badge counts (`47`, `23`) are **hardcoded placeholders**, not live counts. See [Sidebar.tsx:30](source:src/components/layout/Sidebar.tsx#L30).
+- The "10% random" audit selection is currently `.limit(sampleSize)` with no `ORDER BY random()` â€” it's deterministic but not random. Fix this before any real audit.
+- `total_transactions` and `total_amount` on `providers` are snapshots set at seed time, not live aggregates.
+- RLS is enabled on every table but every policy is `USING (true)` for both `authenticated` and `anon`. Reverse before pilot.
+- Edge functions are anonymously callable (`verify_jwt = false` for all of them).
+- React Query is wired up but most pages still do `useEffect` + `useState` + direct `supabase.from(...)`. Prefer `useQuery` in new code.
+
+The full list is in [architecture.md#known-gaps](#architecture).
+
+## Read next
+
+| If you'reâ€¦ | Go to |
+|---|---|
+| New to this codebase | [architecture.md](#architecture) â€” 10 min with diagrams |
+| Working on a feature | [components/](components/) â€” one doc per area |
+| Tuning, debugging, operating | [reference/](reference/) â€” every config, default, threshold |
+| Wondering why X is built that way | [decisions/](decisions/) â€” four short ADRs |
+
+## How to keep this current
+
+- Touching the schema? Update [components/database.md](#components-database) and [reference/database-schema.md](#reference-database-schema) in the same PR. Don't forget to regenerate `src/integrations/supabase/types.ts`.
+- Touching an edge function? Update [components/edge-functions.md](#components-edge-functions) and any affected thresholds in [reference/tuning.md](#reference-tuning).
+- Adding a route? New row in [components/frontend-app.md](#components-frontend-app), a stub doc in `components/`, a `NavItem` in `Sidebar.tsx`.
+- Every doc has a `Last reviewed: YYYY-MM` near the top. Bump it on any non-trivial edit so future readers can gauge staleness.
+
+</script>
+<script type="text/markdown" id="src-architecture">
+# Architecture (Integration layer)
+
+> How the pieces fit together. Read this if you're new to the codebase, designing a new feature, or trying to understand the boundary between the React app, Supabase, and the AI gateway.
+
+Last reviewed: 2026-05
+
+---
+
+## System context
+
+Guardian Ledger is a single-page React app talking to a Supabase backend. The Supabase project hosts Postgres, Auth, object Storage, and Deno-based Edge Functions. The Edge Functions are the only thing that talks to the external AI provider â€” the browser never holds the AI API key.
+
+```mermaid
+flowchart LR
+    Reviewer([Reviewer / EAO staff])
+    Browser[React SPA<br/>Vite + React 18]
+
+    subgraph Supabase[Supabase Project]
+        PG[(Postgres<br/>+ RLS)]
+        Auth[GoTrue Auth]
+        Stor[Storage<br/>'documents' bucket]
+        EF1[[process-document]]
+        EF2[[ai-reviewer-assist]]
+        Seed[[seed-* functions]]
+    end
+
+    Gateway[Lovable AI Gateway<br/>google/gemini-2.5-flash]
+
+    Reviewer --> Browser
+    Browser <-->|signIn / session| Auth
+    Browser <-->|select / insert / update<br/>via supabase-js| PG
+    Browser <-->|upload / download| Stor
+    Browser -->|invoke| EF1
+    Browser -->|invoke| EF2
+    Browser -->|invoke seeders<br/>demo only| Seed
+
+    EF1 --> Stor
+    EF1 --> Gateway
+    EF1 --> PG
+    EF2 --> Gateway
+```
+
+**What to look at first:** the browser is the orchestrator. It uploads to Storage, inserts a `documents` row, then *itself* invokes `process-document` and waits for the result. Edge functions are stateless workers, not a queue.
+
+## Boundaries & contracts
+
+| Boundary | Carried over | Contract source |
+|---|---|---|
+| Browser â†” Postgres | Typed `supabase-js` queries against the generated `Database` type | [src/integrations/supabase/types.ts](source:src/integrations/supabase/types.ts) (generated; regenerate after migrations) |
+| Browser â†” Storage | File uploads to the `documents` bucket; max 50 MB; mime allowlist | First migration ([supabase/migrations/20260106044913â€¦](source:supabase/migrations/20260106044913_6a149fd1-3b82-4bb4-9328-0c7b11d11ce9.sql#L45)) |
+| Browser â†” Edge function | `{ documentId, imageBase64, mimeType, applicationData }` â†’ `ProcessingResult` (writes to DB as a side-effect) | [src/services/documentService.ts](source:src/services/documentService.ts#L92) and [supabase/functions/process-document/index.ts](source:supabase/functions/process-document/index.ts#L42) |
+| Edge function â†” AI Gateway | OpenAI-compatible chat-completions JSON, vision content for `process-document` | [process-document/index.ts:156](source:supabase/functions/process-document/index.ts#L156) |
+| Edge function â†” Postgres | **Service-role** client, bypasses RLS â€” only edge functions hold this key | [process-document/index.ts:76](source:supabase/functions/process-document/index.ts#L76) |
+
+## Data flow â€” uploading and reviewing a document
+
+This is the hot path. Read it once and the rest of the app makes sense.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor R as Reviewer
+    participant SPA as React app
+    participant ST as Storage (documents)
+    participant DB as Postgres
+    participant PD as process-document EF
+    participant AI as Lovable AI Gateway
+
+    R->>SPA: choose file in /documents
+    SPA->>ST: upload to uploads/{ts}_{name}
+    SPA->>DB: INSERT into documents<br/>(status='pending_review',<br/> processing_status='pending')
+    SPA->>SPA: base64-encode the file
+    SPA->>PD: invoke process-document<br/>{documentId, imageBase64, mimeType, applicationData?}
+    PD->>DB: UPDATE processing_status='processing'
+    PD->>AI: chat.completions w/ image
+    AI-->>PD: JSON { ocr_text, doc_type, extracted_fields, quality_flags, overall_confidence }
+    PD->>PD: run validation rules<br/>(name match, address match,<br/> date freshness, expiration, notary)
+    PD->>DB: UPDATE documents<br/>+ validation_results, review_priority,<br/>  processing_status='completed'
+    PD-->>SPA: ProcessingResult summary
+    SPA->>SPA: navigate to /document-review?id=â€¦
+    R->>SPA: review on /document-review
+    SPA->>+EF: invoke ai-reviewer-assist<br/>(separate call, narrative + recommendation)
+    EF->>AI: chat.completions (text only)
+    AI-->>EF: { summary, recommendation, draft_audit_note, â€¦ }
+    EF-->>-SPA: AIAssistResult
+    R->>SPA: accept / reject / needs_info
+    SPA->>DB: INSERT document_decisions<br/>+ UPDATE documents.status<br/>+ INSERT audit_log
+    SPA->>SPA: updateApplicationStatus(appId)<br/>(rollup over all docs + txns)
+    SPA->>DB: UPDATE applications.status
+```
+
+**Key things to notice:**
+
+- The SPA â€” not a worker â€” orchestrates the AI call. If the browser tab closes mid-call, the document is left in `processing_status='processing'`. There is no retry/reaper job yet.
+- `process-document` updates the row directly using a service-role key. The SPA's follow-up read sees the result via either the function's response payload or by re-querying.
+- `ai-reviewer-assist` is invoked *only* on the review page, not during ingestion. It's a separate, optional call.
+- Decision recording happens in three steps in one transaction-ish sequence (no actual DB transaction, just sequential awaits): write decision â†’ update document â†’ append audit_log â†’ rollup application status. See [src/services/documentService.ts:198](source:src/services/documentService.ts#L198).
+
+## Application status rollup
+
+When any document or transaction changes status, the application's status is recomputed. The rules live in `updateApplicationStatus()` ([applicationWorkflowService.ts:27](source:src/services/applicationWorkflowService.ts#L27)):
+
+```
+any document rejected           â†’ denied
+any transaction denied          â†’ denied
+any document needs_more_info    â†’ needs_more_info
+any transaction under_review    â†’ needs_more_info
+all docs accepted AND all txns approved AND nothing pending â†’ approved
+anything still pending          â†’ under_review
+```
+
+This rollup is intentionally application-side rather than a DB trigger â€” it lets the frontend show progress reasoning and keeps logic in one place. The trade-off is that two simultaneous decisions can race; see ADR-0003 for the human-in-the-loop rationale that makes this acceptable in practice.
+
+## Component map
+
+```mermaid
+flowchart TB
+    subgraph Routing[Routing & shell]
+        App[App.tsx<br/>QueryClient + AuthProvider]
+        ML[MainLayout<br/>Sidebar + Header + Outlet]
+        PR[ProtectedRoute]
+    end
+
+    subgraph Pages[Pages â€” one per route]
+        Dash[Dashboard]
+        Apps[Applications]
+        Docs[Documents list]
+        DR[DocumentReview]
+        Tx[Transactions]
+        AS[AuditSampling]
+        Prov[Providers]
+        Rep[Reports]
+        AuthP[Auth]
+        Stubs[Admin / EmailIntake /<br/>BulkUpload â€” stubs]
+    end
+
+    subgraph Services[Services layer]
+        DS[documentService.ts]
+        WS[applicationWorkflowService.ts]
+    end
+
+    subgraph Integ[Integrations]
+        Cli[supabase/client.ts]
+        Types[supabase/types.ts<br/>generated]
+    end
+
+    subgraph EF[Edge functions]
+        PD[process-document]
+        AR[ai-reviewer-assist]
+        SD[seed-providers /<br/>seed-transactions /<br/>seed-test-documents]
+    end
+
+    App --> PR --> ML --> Pages
+    Pages --> DS --> Cli
+    Pages --> WS --> Cli
+    Pages -.invoke.-> EF
+    Cli --> Types
+    DS -.invoke.-> PD
+    DS -.invoke.-> AR
+```
+
+A page either talks to Supabase directly (most do â€” Dashboard, Applications, Transactions, AuditSampling, Providers query `supabase` from `@/integrations/supabase/client`) or goes through a service module (`DocumentReview` uses `documentService` for upload + processing + decision recording). There's no Redux/Zustand store; React Query is set up in `App.tsx` but most pages still use plain `useState`/`useEffect` against Supabase.
+
+## Auth model
+
+- Email/password via Supabase Auth (`/auth` route).
+- `AuthProvider` subscribes to `onAuthStateChange` and exposes `{ user, session, loading, signIn, signUp, signOut }` to the tree.
+- `ProtectedRoute` redirects to `/auth` while loading-or-unauthenticated.
+- **RLS is intentionally permissive for the demo:** every `documents` / `applications` / `transactions` / etc. policy is `USING (true)` for both `authenticated` and `anon`. See ADR-0004.
+- Edge functions have `verify_jwt = false` (in [supabase/config.toml](source:supabase/config.toml)) so the browser can invoke them anonymously. This is a demo-mode decision and must be reversed before any non-local deployment.
+
+## Storage
+
+One bucket, `documents`, private by default but with `anon` SELECT/INSERT policies for the demo (same caveat). 50 MB limit. Mime allowlist: `application/pdf`, `image/jpeg`, `image/png`, `image/webp`, `image/tiff`. Files are written under `uploads/{timestamp}_{safeName}`.
+
+## Decisions
+
+Lightweight ADRs for the choices that are hardest to reverse:
+
+- [0001 â€” Supabase as the backend](#decisions-0001)
+- [0002 â€” Lovable AI Gateway for vision + extraction](#decisions-0002)
+- [0003 â€” Human-in-the-loop, AI is advisory only](#decisions-0003)
+- [0004 â€” Permissive RLS for demo](#decisions-0004)
+
+## Known gaps (read before changing things)
+
+- **No background processing.** If the browser tab closes during `process-document`, the row is stuck in `processing_status='processing'`. No reaper.
+- **No row-level access control by application or region.** Anyone authenticated can read any row.
+- **`useAuth` is the only state store.** Pages re-fetch from Supabase on mount; cache invalidation is mostly manual.
+- **Mock data still in `src/data/mockData.ts`** for some legacy UI. Treat as scaffolding, not source of truth.
+- **The dashboard's `Applications` badge (`47`) and `Document Review` badge (`23`) in the sidebar are hardcoded** â€” see [src/components/layout/Sidebar.tsx](source:src/components/layout/Sidebar.tsx#L30).
+
+## Drill down
+
+- Every box on the component map gets its own page in [components/](components/).
+- Every config knob, threshold, and timeout in [reference/](reference/).
+
+</script>
+<script type="text/markdown" id="src-components-frontend-app">
+# Frontend app shell
+
+> Vite bootstrap, React Router tree, layout chrome. Touch this when you're adding a new route or changing app-wide providers.
+
+Last reviewed: 2026-05
+
+## Responsibilities
+
+- Mount React at `#root` ([src/main.tsx](source:src/main.tsx)).
+- Wrap the tree in: `QueryClientProvider` â†’ `TooltipProvider` â†’ toasts â†’ `BrowserRouter` â†’ `AuthProvider` â†’ routes ([src/App.tsx](source:src/App.tsx)).
+- Render the `Sidebar + Header + <Outlet />` shell for every authenticated page ([components/layout/MainLayout.tsx](source:src/components/layout/MainLayout.tsx)).
+- Gate every authenticated route behind `<ProtectedRoute>` ([components/layout/ProtectedRoute.tsx](source:src/components/layout/ProtectedRoute.tsx)).
+
+## Routes
+
+| Path | Component | Notes |
+|---|---|---|
+| `/auth` | [Auth.tsx](source:src/pages/Auth.tsx) | Sign in / sign up. Public. |
+| `/` | [Dashboard.tsx](source:src/pages/Dashboard.tsx) | Auto-refreshes every 30s. |
+| `/applications` | [Applications.tsx](source:src/pages/Applications.tsx) | List + filter ESA applications. |
+| `/documents` | [Documents.tsx](source:src/pages/Documents.tsx) | All documents across all apps. |
+| `/document-review` | [DocumentReview.tsx](source:src/pages/DocumentReview.tsx) | The big reviewer screen. Reads `?id=` and `?app=`. |
+| `/transactions` | [Transactions.tsx](source:src/pages/Transactions.tsx) | Reimbursement requests + receipt review. |
+| `/audit` | [AuditSampling.tsx](source:src/pages/AuditSampling.tsx) | 10% random-sample audit batches. |
+| `/providers` | [Providers.tsx](source:src/pages/Providers.tsx) | School / curriculum provider compliance. |
+| `/reports` | [Reports.tsx](source:src/pages/Reports.tsx) | KPI dashboards. |
+| `/email-intake` | [EmailIntake.tsx](source:src/pages/EmailIntake.tsx) | **Stub.** Placeholder page. |
+| `/bulk-upload` | [BulkUpload.tsx](source:src/pages/BulkUpload.tsx) | **Stub.** Placeholder page. |
+| `/admin` | [Admin.tsx](source:src/pages/Admin.tsx) | **Stub.** Placeholder page. |
+| `*` | [NotFound.tsx](source:src/pages/NotFound.tsx) | 404. |
+
+Adding a new route = add an `<Route>` in `App.tsx`, add the page file under `src/pages/`, and (if it should appear in nav) add a `NavItem` in [Sidebar.tsx](source:src/components/layout/Sidebar.tsx#L28).
+
+## Provider ordering
+
+The order in `App.tsx` matters:
+
+```tsx
+<QueryClientProvider client={queryClient}>
+  <TooltipProvider>
+    <Toaster />
+    <Sonner />
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>...</Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  </TooltipProvider>
+</QueryClientProvider>
+```
+
+- `QueryClient` is created once at module scope. TanStack Query is wired up but **most pages currently bypass it** and call `supabase` directly with `useEffect` + `useState`. If you're adding new data-fetching code, prefer `useQuery` so caching and stale-time behave consistently.
+- `AuthProvider` must be inside `BrowserRouter` because `useNavigate` is used elsewhere in the tree on sign-out flows.
+- Two toast systems are mounted (`Toaster` from shadcn + `Sonner`). Different parts of the app use different ones; new code should prefer `sonner` (`import { toast } from 'sonner'`).
+
+## Sidebar nav badges
+
+The sidebar displays hardcoded badge counts on `Applications` (47) and `Document Review` (23) â€” see [Sidebar.tsx:30](source:src/components/layout/Sidebar.tsx#L30). These are placeholders, not live counts. When you wire them up, the real numbers are in the dashboard metrics ([applicationWorkflowService.getDashboardMetrics()](source:src/services/applicationWorkflowService.ts#L120)).
+
+## Path aliasing
+
+`@/*` resolves to `src/*` (configured in [vite.config.ts](source:vite.config.ts#L13) and [tsconfig.json](source:tsconfig.json)). Use it consistently â€” never write `../../components/...`.
+
+## Component generation
+
+`components.json` configures shadcn/ui for `npx shadcn-ui@latest add <component>`. Generated components land in `src/components/ui/` and **should not be edited by hand** â€” re-run the generator if you need a different variant.
+
+</script>
+<script type="text/markdown" id="src-components-auth">
+# Auth
+
+> Supabase email/password auth, wrapped in a React context. Single sign-in page; every other route is gated.
+
+Last reviewed: 2026-05
+
+## Pieces
+
+| Where | What |
+|---|---|
+| [src/hooks/useAuth.tsx](source:src/hooks/useAuth.tsx) | `AuthProvider` context + `useAuth()` hook. Subscribes to `supabase.auth.onAuthStateChange`. |
+| [src/components/layout/ProtectedRoute.tsx](source:src/components/layout/ProtectedRoute.tsx) | Redirects to `/auth` when no session. Renders a spinner while `loading`. |
+| [src/pages/Auth.tsx](source:src/pages/Auth.tsx) | Sign in / sign up form. Toggle controlled by local state. Min password length 6. |
+
+## State exposed by `useAuth()`
+
+```ts
+{
+  user: User | null,        // Supabase auth user
+  session: Session | null,  // active session (incl. access token)
+  loading: boolean,         // true until first auth state event arrives
+  signIn(email, password): Promise<{ error: Error | null }>,
+  signUp(email, password): Promise<{ error: Error | null }>,
+  signOut(): Promise<void>,
+}
+```
+
+The hook throws if you call it outside `<AuthProvider>`.
+
+## Initialization sequence
+
+```mermaid
+sequenceDiagram
+    participant App
+    participant AP as AuthProvider
+    participant SB as supabase.auth
+    App->>AP: mount
+    AP->>SB: onAuthStateChange(listener)  %% listener FIRST
+    AP->>SB: getSession()                  %% THEN check existing
+    SB-->>AP: SIGNED_IN / no session
+    AP->>AP: setUser(), setLoading(false)
+```
+
+The ordering â€” subscribe first, *then* read â€” is intentional. It's a documented Supabase footgun: if you read first and subscribe second, a refresh event during the gap is dropped. See [useAuth.tsx:21-37](source:src/hooks/useAuth.tsx#L21-L37).
+
+## Sign-up flow
+
+`signUp` sets `emailRedirectTo: ${window.location.origin}/` so confirmation links return to the dashboard. **Email confirmation is on** in the default Supabase config â€” users must click the link before they can sign in. For local dev, find the link in the Inbucket UI at [http://127.0.0.1:54324](http://127.0.0.1:54324).
+
+## Limitations
+
+- No password reset flow yet.
+- No role-based access control â€” every signed-in user has the same permissions (see ADR-0004).
+- No MFA.
+- Session is persisted to `localStorage` ([client.ts:16](source:src/integrations/supabase/client.ts#L16)). Logging out clears it.
+
+</script>
+<script type="text/markdown" id="src-components-dashboard">
+# Dashboard
+
+> Landing page for reviewers. Aggregates counts across applications / documents / transactions / providers and shows the AI pipeline at a glance.
+
+Last reviewed: 2026-05
+
+## Where
+
+- Page: [src/pages/Dashboard.tsx](source:src/pages/Dashboard.tsx)
+- Tiles & charts: [src/components/dashboard/](source:src/components/dashboard/)
+  - `MetricTile.tsx` â€” single KPI card
+  - `RecentActivity.tsx` â€” live activity feed
+  - `StatusChart.tsx` / `TrendChart.tsx` â€” recharts visualizations
+- Backing query: `getDashboardMetrics()` in [src/services/applicationWorkflowService.ts:120](source:src/services/applicationWorkflowService.ts#L120)
+
+## What it shows
+
+Three rows:
+
+1. **Application status grid** â€” counts in five buckets: pending review, under review, audit passed (approved), audit failed (denied), needs info.
+2. **Primary tiles** â€” pending applications, documents for AI review, pending transactions, pending provider evidence. Each tile is clickable and navigates to the corresponding list page.
+3. **Secondary tiles** â€” denial rate, documents accepted/rejected, transactions under review.
+
+Plus charts (StatusChart, TrendChart) and a Recent Activity feed.
+
+## Auto-refresh
+
+```tsx
+useEffect(() => {
+  fetchMetrics();
+  const interval = setInterval(fetchMetrics, 30000);
+  return () => clearInterval(interval);
+}, []);
+```
+
+A `setInterval` re-pulls every 30 seconds â€” see [Dashboard.tsx:58-63](source:src/pages/Dashboard.tsx#L58-L63). If you change the cadence, also update the "Refresh" badge wording. This polls four tables on every tick; if it ever becomes a load problem, move to a Postgres `LISTEN` channel or a TanStack Query subscription.
+
+## Where the numbers come from
+
+`getDashboardMetrics()` does four full-table `select` calls (no aggregates):
+
+```ts
+const { data: applications } = await supabase.from('applications').select('status');
+const { data: documents }    = await supabase.from('documents').select('status, processing_status');
+const { data: transactions } = await supabase.from('transactions').select('status');
+const { data: providers }    = await supabase.from('providers').select('status');
+```
+
+Then counts in JavaScript. This is fine at demo scale; if the dataset grows past tens of thousands of rows, push the aggregation into a SQL view or RPC.
+
+**Denial rate calc** ([applicationWorkflowService.ts:175](source:src/services/applicationWorkflowService.ts#L175)): `denied / (approved + denied)`, rounded to one decimal. If nothing is decided yet, returns `0`.
+
+## States the user sees
+
+- `loading && !metrics` â†’ centered spinner.
+- `!loading && !metrics` â†’ falls back to all-zero values (the service returns `null` on failure).
+- Numbers always shown alongside `Last updated:` time.
+
+</script>
+<script type="text/markdown" id="src-components-applications">
+# Applications
+
+> List + filter view over the `applications` table. The application is the central object â€” documents and transactions hang off it.
+
+Last reviewed: 2026-05
+
+## Page
+
+- [src/pages/Applications.tsx](source:src/pages/Applications.tsx)
+
+Fetches every row from `applications` ordered by `submitted_at desc` and renders a table with:
+
+- Application number, child name, parent name
+- Status badge (six possible values, see below)
+- Priority (low / medium / high / urgent â€” color-coded)
+- Region, submitted date
+- Action: "View" â†’ opens the document review screen scoped to that application (`/document-review?app=<id>`)
+
+Local filters: free-text search on number/child/parent, status filter, priority filter. All filtering is client-side, so the whole table is pulled on every load.
+
+## Status values
+
+| Value | When set | UI label |
+|---|---|---|
+| `submitted` | Initial intake (not currently set anywhere in code) | Submitted |
+| `pending_review` | Default on insert ([migration L151](source:supabase/migrations/20260106044913_6a149fd1-3b82-4bb4-9328-0c7b11d11ce9.sql#L151)) | Pending Review |
+| `under_review` | Rollup: docs/txns in progress | Under Review |
+| `approved` | Rollup: all docs accepted, all txns approved | Audit Passed |
+| `denied` | Rollup: any doc rejected or any txn denied | Audit Failed |
+| `needs_more_info` | Rollup: any doc/txn needs more info | Needs Info |
+
+The status is never set by hand â€” it's always the result of `updateApplicationStatus()` running after a document or transaction decision. See [components/services.md](#components-services).
+
+## Domain shape
+
+The TypeScript `Application` type in [src/types/index.ts:16](source:src/types/index.ts#L16) is richer than the DB row (it includes nested documents, checklists, etc.). The page works directly with the DB row shape, not the domain type â€” this is the pattern across the app and a known piece of tech debt.
+
+## Notes for changes
+
+- Filtering moves to the server when the table grows past a few thousand rows. Add `.eq('status', â€¦)` / `.ilike('parent_name', â€¦)` to the Supabase query and drop the client-side `filter()`.
+- No pagination currently. Add `.range(start, end)` and a page state.
+- The `assigned_to` column exists ([applications.assigned_to](#components-database)) but the UI doesn't expose it. Wire it up before introducing per-reviewer queues.
+
+</script>
+<script type="text/markdown" id="src-components-documents">
+# Documents list
+
+> Cross-application list of every document. Filter by status, doc type, review priority. Click "View" to jump into the review screen.
+
+Last reviewed: 2026-05
+
+## Where
+
+- Page: [src/pages/Documents.tsx](source:src/pages/Documents.tsx)
+- Upload modal: [components/document-review/DocumentUpload.tsx](source:src/components/document-review/DocumentUpload.tsx)
+- Fetch helper: `fetchDocuments()` in [src/services/documentService.ts:283](source:src/services/documentService.ts#L283)
+
+## What it does
+
+Lists every row in `documents`. Each row shows:
+
+- Filename + intake channel + timestamp
+- Doc type (Driver's License, Utility Bill, â€¦) + classification confidence
+- Status (Pending Classification â†’ Pending Review â†’ Accepted / Rejected / Needs More Info)
+- Overall confidence + review priority (high / medium / low) + quality flag count
+
+## Sort order
+
+Reviewer-targeted: the highest-priority + lowest-confidence rows come first.
+
+```ts
+.order('review_priority',     { ascending: true })           // high â†’ medium â†’ low
+.order('overall_confidence',  { ascending: true, nullsFirst: false })
+.order('created_at',          { ascending: false })
+```
+
+(see [documentService.ts:293](source:src/services/documentService.ts#L293))
+
+This is also what `DocumentReview` uses when iterating through documents. The two pages share the ordering on purpose: clicking "View" on the top row of `/documents` lands you on the same first document the review queue would have shown.
+
+## Upload
+
+The "Upload" button opens `DocumentUpload`. The flow:
+
+1. User picks a file (mime allowlist: `pdf`, `jpeg`, `png`, `webp`, `tiff`; 50 MB max).
+2. `uploadDocument()` puts it at `uploads/{timestamp}_{safeFilename}` in the `documents` bucket and inserts a row with `processing_status='pending'`.
+3. Caller (the page) then calls `processDocument(docId, applicationData?)` which invokes the `process-document` edge function.
+4. On completion, the row's `processing_status` flips to `completed` and the table re-renders showing extracted fields, doc_type, confidence, etc.
+
+If you upload **without** picking an application, validation rules that need application context (name match, address match) are skipped â€” only the OCR + classification + quality flags run.
+
+## Filters
+
+- **Status** â€” pending_classification / pending_review / accepted / rejected / needs_more_info
+- **Doc type** â€” any of the 19 enum values ([types/index.ts:43](source:src/types/index.ts#L43))
+- **Priority** â€” high / medium / low
+- **Has quality flags** â€” boolean
+
+All filters are sent to Supabase (server-side) so this page handles a large table fine.
+
+## Re-process
+
+There's a "re-run AI" affordance on rows where processing failed. It just calls `processDocument(id)` again. There's currently no idempotency guard â€” re-running on a completed document will overwrite its fields.
+
+</script>
+<script type="text/markdown" id="src-components-document-review">
+# Document Review
+
+> The big reviewer screen. Document viewer in the middle, extracted info + AI assist on the right, application docs + validation rules on the left. This is the most complex page in the app.
+
+Last reviewed: 2026-05
+
+## Where
+
+- Page: [src/pages/DocumentReview.tsx](source:src/pages/DocumentReview.tsx)
+- Panels: [src/components/document-review/](source:src/components/document-review/)
+  - `EnhancedDocumentViewer.tsx` â€” center: image / PDF preview with page navigation
+  - `EnhancedExtractedInfoPanel.tsx` â€” right: structured extracted fields w/ confidence pills
+  - `EnhancedRulesSidebar.tsx` â€” left: validation rules pass/warn/fail
+  - `EnhancedAIAssistPanel.tsx` â€” right: AI recommendation + draft audit note
+  - `ApplicationDocumentsSidebar.tsx` â€” left: other docs for the same application
+  - `DocumentUpload.tsx` â€” modal/drawer for adding documents
+
+The non-`Enhanced` versions (`DocumentViewer.tsx`, `ExtractedInfoPanel.tsx`, â€¦) are earlier variants kept around but not wired up. Don't edit them; remove them when you're ready to commit to the enhanced layout.
+
+## URL params
+
+- `?id=<documentId>` â€” focus a specific document.
+- `?app=<applicationId>` â€” show all documents for an application (including already-decided ones).
+
+If neither is given, the page shows all `status='pending_review'` documents across applications.
+
+## What the user does
+
+1. Lands on the page; the first document loads into the viewer.
+2. AI assist runs automatically on load (or after a manual "Get AI Help" press, depending on panel state). Calls `getAIReviewerAssist()` â†’ `ai-reviewer-assist` edge function.
+3. Reviewer reads the extracted fields, hovers a field â†’ corresponding region highlights in the viewer (via `highlightedField` state, [DocumentReview.tsx:75](source:src/pages/DocumentReview.tsx#L75)).
+4. Reviewer reads validation results in the left sidebar (`name_match`, `address_match`, `date_freshness`, `expiration_check`, `notary_required`).
+5. Reviewer writes notes, picks reason codes, clicks **Accept** / **Reject** / **Needs Info**.
+6. `recordDocumentDecision()` writes `document_decisions` + updates the document + appends to `audit_log` + recomputes the application status.
+
+## Data path
+
+```mermaid
+flowchart LR
+    URL["URL ?id=&app="] --> Page[DocumentReview.tsx]
+    Page -->|select| documents
+    Page -->|select| applications
+    Page -->|invoke ai-reviewer-assist| EF[(edge fn)]
+    Page -->|recordDocumentDecision| Svc[documentService]
+    Svc -->|insert| document_decisions
+    Svc -->|update| documents
+    Svc -->|insert| audit_log
+    Svc -->|updateApplicationStatus| applications
+```
+
+All five DB writes happen on a single "Accept/Reject" click. They are sequential awaits, not a real transaction â€” if the page crashes between writes, you can end up with a decision row but no application rollup. The rollup will be re-derived correctly the next time *anything* changes on the application, so this is recoverable.
+
+## Highlighted-field interaction
+
+Hovering or clicking a field on the right panel sets `highlightedField` in page state. The viewer reads this and (where the extracted field has a `source_snippet` and bounding box) draws an overlay. Today only a subset of fields carry bbox data â€” the rest just blink in the panel.
+
+## AI assist contract
+
+```ts
+// what the page sends:
+{ documentData: { doc_type, doc_type_confidence, classification_rationale,
+                  extracted_fields, validation_results, quality_flags,
+                  overall_confidence, ocr_text },
+  applicationData: { parent_name, child_name, address, application_number } }
+
+// what comes back:
+{ success: true,
+  summary: string,              // 2-3 sentences
+  document_type_rationale: string,
+  key_extracted_info: string[],
+  potential_issues: string[],
+  recommendation: 'LIKELY_ACCEPTABLE' | 'LIKELY_REJECT' | 'NEEDS_REVIEW',
+  recommendation_confidence: number,   // 0-100
+  recommendation_rationale: string,
+  draft_audit_note: string }    // reviewer can copy verbatim into their notes
+```
+
+If the edge function returns an error, the page shows a fallback `NEEDS_REVIEW` recommendation with "AI assistance unavailable. Please review manually." See [documentService.ts:189](source:src/services/documentService.ts#L189) and [ai-reviewer-assist/index.ts:161](source:supabase/functions/ai-reviewer-assist/index.ts#L161).
+
+## Snapshots on decision
+
+When the reviewer decides, `recordDocumentDecision()` snapshots three things into `document_decisions`:
+
+- `ai_assist_snapshot` â€” exactly what the AI said at decision time.
+- `validation_results_snapshot` â€” the rule outcomes the reviewer saw.
+- `extracted_fields_snapshot` â€” fields as extracted (before any later re-processing).
+
+This is the audit trail. If the AI changes, the snapshot doesn't â€” an auditor a year later can see what the reviewer was looking at.
+
+</script>
+<script type="text/markdown" id="src-components-transactions">
+# Transactions
+
+> Reimbursement requests. A transaction is one charge from a provider to be paid out of an ESA account. Each carries a receipt that goes through the same OCR/validation pipeline as application documents.
+
+Last reviewed: 2026-05
+
+## Where
+
+- List page: [src/pages/Transactions.tsx](source:src/pages/Transactions.tsx)
+- Review panel: [src/components/transactions/TransactionReviewPanel.tsx](source:src/components/transactions/TransactionReviewPanel.tsx)
+- Seeder: [supabase/functions/seed-transactions/index.ts](source:supabase/functions/seed-transactions/index.ts)
+- Table: `transactions` (see [database.md](#components-database))
+
+## Shape
+
+A transaction row carries:
+
+```ts
+{
+  id, application_id, amount, category, provider_name, provider_id,
+  description, request_date, status,
+
+  // receipt processing (mirrors documents.* fields)
+  receipt_file_path, receipt_file_name, receipt_mime_type,
+  receipt_confidence, receipt_extracted_fields,
+  receipt_validation_results, receipt_quality_flags,
+
+  // reviewer decision
+  reviewed_by, reviewed_at, review_notes, reason_code,
+
+  // audit-batch fields (only used when sampled into a batch)
+  audit_status, audit_batch_id, audit_findings, audited_by, audited_at,
+}
+```
+
+`status` is one of `pending | approved | denied | under_review`.
+
+## Expense categories
+
+Defined in code, not in the DB. Eight values today ([Transactions.tsx:71](source:src/pages/Transactions.tsx#L71)):
+
+`tuition_fees`, `textbooks`, `tutoring`, `educational_therapy`, `curriculum`, `technology`, `special_needs`, `transportation`.
+
+If you add a category, update both the page constants and the seeder (and ideally promote to an enum in a new migration).
+
+## List page
+
+Filterable list with the same controls as the documents page (status, category, search). Clicking a row opens `TransactionReviewPanel` in a dialog.
+
+## Review panel
+
+The reimbursement equivalent of `DocumentReview`:
+
+- Shows the receipt image (loaded from `src/assets/test-docs/` for the demo â€” real receipts would be served from Storage).
+- Displays extracted fields (`amount`, `merchant_name`, `transaction_date`, `category`).
+- Runs receipt-specific validation results that were attached at ingestion.
+- Reviewer picks **approve** / **deny** / **needs more info** and writes notes.
+
+Decision writes the same shape as document decisions (status update + audit_log entry) and triggers `updateApplicationStatus()`. There's no `transaction_decisions` table â€” the decision is stored inline on the transaction row.
+
+## Audit interplay
+
+When a transaction is selected into an audit batch (see [audit-sampling.md](#components-audit-sampling)), its `audit_status` flips from `not_audited` â†’ `selected_for_audit`. A subsequent audit review writes `audit_findings` and sets `audit_status='audited'`. The reviewer-decision flow (`status`) and the audit flow (`audit_status`) are independent: a transaction can be `approved` and also `selected_for_audit`.
+
+## Receipt images in the demo
+
+[Transactions.tsx:38](source:src/pages/Transactions.tsx#L38) imports a small set of fixture receipts from `src/assets/test-docs/`:
+
+```ts
+const receiptImages = {
+  tuition_fees: receiptTuition,
+  textbooks: receiptTextbooks,
+  tutoring: receiptTutoring,
+  educational_therapy: receiptTherapy,
+  curriculum: receiptTextbooks,  // fallback
+};
+```
+
+These are only used when a transaction was seeded by `seed-transactions` and doesn't have a real `receipt_file_path`. Real uploaded receipts come from Storage.
+
+</script>
+<script type="text/markdown" id="src-components-audit-sampling">
+# Audit Sampling
+
+> Statutory random-sample audits. SB2 requires the office to audit a percentage of disbursed transactions; this is where batches are created and worked through.
+
+Last reviewed: 2026-05
+
+## Where
+
+- Page: [src/pages/AuditSampling.tsx](source:src/pages/AuditSampling.tsx)
+- Tables: `audit_batches`, `transactions` (`audit_*` columns) â€” see [database.md](#components-database)
+
+## What an audit batch is
+
+A snapshot of a transaction population from a date range, plus a randomly selected subset to review.
+
+Columns on `audit_batches`:
+
+| Column | Meaning |
+|---|---|
+| `batch_number` | Human-readable, e.g. `AUDIT-2026-Q2-001` |
+| `population_start_date` / `population_end_date` | Date window the population is drawn from |
+| `region` | Filter (default `'All Regions'`) |
+| `total_population` | Count of transactions in the window |
+| `sample_size` | How many were picked for audit |
+| `sample_percentage` | Defaults to 10% â€” see [AuditSampling.tsx:178](source:src/pages/AuditSampling.tsx#L178) |
+| `random_seed` | The seed used for reproducibility (currently `seed-${Date.now()}`) |
+| `status` | `pending` / `in_progress` / `completed` |
+
+## Creating a batch
+
+`handleNewBatch()` in [AuditSampling.tsx:158](source:src/pages/AuditSampling.tsx#L158):
+
+1. Counts all transactions (`select * count exact head true`) â€” that's the population.
+2. `sampleSize = ceil(population Ã— 0.1)` â€” fixed 10%.
+3. Builds a batch number: `AUDIT-{year}-Q{quarter}-{seq}`.
+4. Inserts the batch row with `population_start_date = today âˆ’ 90 days` and `population_end_date = today`.
+5. Selects `sampleSize` transactions with `.select('id').limit(sampleSize)` and updates each one's `audit_status` to `selected_for_audit` plus `audit_batch_id`.
+
+**Caveats today** (worth knowing before you trust this for a real audit):
+
+- The "random" pick is `.limit(sampleSize)` with no `.order()` â€” Postgres returns rows in implementation-defined order, *not* random order. Replace with `order by random()` plus the stored seed when this goes near a real auditor.
+- `total_population` is "all transactions", not "transactions in the date window". The window stored on the batch is informational only at present.
+- `region` filter exists on the table but the UI hardcodes "All Regions".
+
+## Working a batch
+
+The page lists batches in the left column, the selected batch's transactions in the right column. Each transaction shows its audit status (`selected_for_audit` â†’ `audited`) and any findings.
+
+Clicking a transaction opens a detail dialog with the receipt + extracted fields. The auditor records findings (free-text JSON today, lives in `audit_findings`). When done, set `audit_status='audited'` and `audited_by`/`audited_at`.
+
+## Export
+
+The "Export" button toasts "Export started" and does nothing else â€” there's no real export flow yet. ([AuditSampling.tsx:213](source:src/pages/AuditSampling.tsx#L213).) Implementing this is the most-requested follow-up.
+
+</script>
+<script type="text/markdown" id="src-components-providers">
+# Providers
+
+> Schools, curriculum vendors, tutors, therapists â€” the entities that can be paid out of an ESA account. The audit office tracks their compliance status.
+
+Last reviewed: 2026-05
+
+## Where
+
+- Page: [src/pages/Providers.tsx](source:src/pages/Providers.tsx)
+- Seeder: [supabase/functions/seed-providers/index.ts](source:supabase/functions/seed-providers/index.ts)
+- Table: `providers` (see [database.md](#components-database))
+
+## Row shape
+
+```ts
+{
+  name, type, status,
+  address_*, contact_email, contact_phone, website,
+  accreditation_status, accreditation_expiry, last_audit_date,
+  compliance_checklist,   // JSONB array of { id, requirement, status, verified_at }
+  total_transactions, total_amount,
+}
+```
+
+`status`: one of `active | suspended | pending_review | inactive` ([Providers.tsx:50](source:src/pages/Providers.tsx#L50)).
+
+## What the page shows
+
+Provider cards with status badge, accreditation chip, last-audit date, and rolled-up totals. Clicking a card opens a dialog with the full compliance checklist (a list of requirements + verified-when timestamps).
+
+Checklist items in `compliance_checklist` are not modeled as a relational table â€” they're a JSONB array. This was fine when the requirements were a fixed shortlist; if the policy team ever wants to query "all providers missing requirement X", promote to a real table.
+
+## How providers get into the system
+
+- **Demo:** `seed-providers` inserts four fixtures (Heritage Academy of Texas, Texas Educational Supply Co, â€¦) â€” see the array at [seed-providers/index.ts:9](source:supabase/functions/seed-providers/index.ts#L9).
+- **Production path:** TBD. The intent is that providers register through a separate portal that's not in this repo.
+
+## Totals
+
+`total_transactions` and `total_amount` are stored directly on the row. They are **not** automatically derived from `transactions` â€” they were set at seed time and won't update when a real transaction is approved. Adding a trigger or a periodic recompute is open work.
+
+</script>
+<script type="text/markdown" id="src-components-reports">
+# Reports
+
+> Operational and statutory reporting. KPIs, trends, breakdowns by region / category / status. Read-only â€” no decisions are recorded here.
+
+Last reviewed: 2026-05
+
+## Where
+
+- Page: [src/pages/Reports.tsx](source:src/pages/Reports.tsx) (largest page in the app, ~875 lines)
+
+## What it shows
+
+The page is organized into tabs (via shadcn `Tabs`). Top-level groupings include:
+
+- **Overview** â€” total applications, approved/denied/pending counts, denial rate, total amount disbursed.
+- **Trends** â€” area charts over time for new applications, decisions, transaction volume.
+- **By category** â€” expense category breakdown (pie + bar via recharts).
+- **By region** â€” application + transaction counts grouped by region.
+- **Compliance / audit** â€” denial reasons, audit batch summaries, finding counts.
+
+(Exact tab structure may evolve â€” the page is the source of truth for what's actually rendered.)
+
+## Data
+
+Same approach as the dashboard: bulk-`select` from `applications`, `documents`, `transactions`, `providers`, `audit_batches`, then aggregate in JavaScript. No views or RPCs.
+
+## Charts
+
+Uses [recharts](https://recharts.org/) â€” `BarChart`, `PieChart`, `AreaChart`. Color tokens come from the Tailwind theme (`hsl(var(--success))` etc., defined in [tailwind.config.ts](source:tailwind.config.ts#L20-L81)). When adding a new chart, prefer those tokens over hex literals so dark mode and gov-style theming work.
+
+## Export
+
+Same caveat as Audit Sampling â€” export buttons currently surface a toast and don't produce a real file. Implementing PDF / CSV export is open work.
+
+</script>
+<script type="text/markdown" id="src-components-ancillary-pages">
+# Ancillary pages (Admin, EmailIntake, BulkUpload, NotFound, Index)
+
+> Routes that exist but are intentionally thin. Document them so newcomers don't grep these expecting features.
+
+Last reviewed: 2026-05
+
+## Stubs
+
+### `/admin` â†’ [Admin.tsx](source:src/pages/Admin.tsx)
+
+26 lines. Renders a card that says *"User management, role configuration, expense categories, and system settings"*. No working features. When you build out RBAC (see ADR-0004's reversal plan), this is where the user/role management UI goes.
+
+### `/email-intake` â†’ [EmailIntake.tsx](source:src/pages/EmailIntake.tsx)
+
+Placeholder. The intended feature is parsing inbound emails (e.g. attached scans from parents) into the document pipeline. The `intake_channel` enum on `documents` already has an `'email'` value waiting for it.
+
+### `/bulk-upload` â†’ [BulkUpload.tsx](source:src/pages/BulkUpload.tsx)
+
+Placeholder dropzone. The intended feature is uploading a ZIP of scanned documents and fanning them out through `process-document`. Today, multi-file upload goes through the per-document UI.
+
+## Utilities
+
+### `/` (unused fallback) â†’ [Index.tsx](source:src/pages/Index.tsx)
+
+14 lines. Not wired into the router â€” `App.tsx` maps `/` to `Dashboard`. This file is leftover scaffolding and can be deleted.
+
+### `*` â†’ [NotFound.tsx](source:src/pages/NotFound.tsx)
+
+Generic 404. Logs the bad path to `console.error` and links back to `/`.
+
+## Adding a new page
+
+Replace one of the stubs (or add a new one) by:
+
+1. Creating `src/pages/<Name>.tsx`.
+2. Adding a `<Route path="/...">` inside the protected branch of `App.tsx`.
+3. Adding a `NavItem` to `Sidebar.tsx` if it should appear in the nav.
+4. Stamping a new doc file in `docs/components/`.
+
+</script>
+<script type="text/markdown" id="src-components-services">
+# Services layer
+
+> Thin wrappers over the Supabase client. The pages call these instead of building queries inline when the operation is non-trivial or shared.
+
+Last reviewed: 2026-05
+
+There are two service modules. Keep them small â€” anything that grows beyond a few hundred lines should probably move to an Edge Function or be split.
+
+## `documentService.ts`
+
+[src/services/documentService.ts](source:src/services/documentService.ts) Â· 326 lines.
+
+| Function | Purpose |
+|---|---|
+| `uploadDocument(file, applicationId?, intakeChannel, sourceNotes?)` | Uploads to Storage at `uploads/{ts}_{safeName}` and inserts a `documents` row with `processing_status='pending'`. Returns `{ documentId }`. |
+| `processDocument(documentId, applicationData?)` | Downloads the file from Storage, base64-encodes it, invokes the `process-document` edge function, returns the AI summary. The edge function does the DB update itself, so this returns just for UI feedback. |
+| `getAIReviewerAssist(documentData, applicationData)` | Invokes the `ai-reviewer-assist` edge function. Returns summary + recommendation + draft audit note. Provides a `NEEDS_REVIEW` fallback on error. |
+| `recordDocumentDecision(documentId, decision, reasonCodes, reviewerNotes, aiAssistSnapshot?, validationResultsSnapshot?, extractedFieldsSnapshot?)` | The big one. Five sequential writes: insert `document_decisions`, update `documents.status`, insert `audit_log`, then call `updateApplicationStatus()`. See [DocumentReview](#components-document-review). |
+| `fetchDocuments(options)` | Filtered, paginated, priority-ordered fetch. Used by the Documents list page. |
+
+### Why base64 instead of a signed URL?
+
+`processDocument` reads the file from Storage and base64-encodes it client-side before sending it to the edge function. The alternative â€” passing a signed URL and letting the edge function download â€” would be cleaner. It's not done today because:
+
+- The browser already has bandwidth to and from Supabase.
+- It keeps the edge function pure (no Storage credentials needed beyond what comes in the call).
+- Base64 inflation (~33%) isn't material at the file sizes we're seeing.
+
+If you ever raise the 50 MB upload limit, revisit this â€” passing a URL becomes the right move past ~10 MB.
+
+## `applicationWorkflowService.ts`
+
+[src/services/applicationWorkflowService.ts](source:src/services/applicationWorkflowService.ts) Â· 209 lines.
+
+| Function | Purpose |
+|---|---|
+| `updateApplicationStatus(applicationId)` | Reads all docs + transactions for an application, runs the rollup rules, writes the new status, appends to `audit_log`. |
+| `getDashboardMetrics()` | Bulk-fetches four tables, returns the aggregate counts the dashboard renders. |
+
+### Rollup rules (from `updateApplicationStatus`)
+
+```
+1.  any document.status == rejected               â†’ denied
+2.  any transaction.status == denied              â†’ denied
+3.  any document.status == needs_more_info        â†’ needs_more_info
+4.  any transaction.status == under_review        â†’ needs_more_info
+5.  all docs accepted AND all txns approved
+       AND no pending docs AND no pending txns    â†’ approved
+6.  any pending doc or txn                        â†’ under_review
+7.  else                                          â†’ under_review   (safety default)
+```
+
+The order matters: a single rejected document makes the whole application denied even if everything else is approved. Mirror this exactly if you ever need to re-implement the rollup elsewhere (e.g. as a DB trigger).
+
+```ts
+// excerpt â€” applicationWorkflowService.ts:64
+if (hasRejectedDoc || hasDeniedTx) {
+  newStatus = 'denied';
+} else if (hasNeedsInfoDoc || hasNeedsReviewTx) {
+  newStatus = 'needs_more_info';
+} else if (allDocsAccepted && allTxApproved && !hasPendingDoc && !hasPendingTx) {
+  newStatus = 'approved';
+} else if (hasPendingDoc || hasPendingTx) {
+  newStatus = 'under_review';
+} else {
+  newStatus = 'under_review';
+}
+```
+
+Every status change writes a row to `audit_log` with the full set of doc/txn statuses observed, so the reasoning is reconstructable forever after.
+
+</script>
+<script type="text/markdown" id="src-components-edge-functions">
+# Edge functions
+
+> Server-side workers running on Supabase's Deno runtime. Two real ones for the AI pipeline; three seeders for the demo.
+
+Last reviewed: 2026-05
+
+All function config â€” including the `verify_jwt = false` setting that keeps them callable anonymously in the demo â€” lives in [supabase/config.toml](source:supabase/config.toml).
+
+## `process-document`
+
+[supabase/functions/process-document/index.ts](source:supabase/functions/process-document/index.ts) Â· 490 lines.
+
+The OCR + classification + extraction + validation pipeline.
+
+**Inputs** (POST JSON):
+
+```ts
+{ documentId: string,
+  imageBase64: string,
+  mimeType: string,
+  applicationData?: { parent_name, child_name, address } }
+```
+
+**Side effect:** updates the `documents` row directly (using `SUPABASE_SERVICE_ROLE_KEY`).
+
+**Output:** summary `{ success, doc_type, doc_type_confidence, overall_confidence, review_priority, validation_results, extracted_fields_count }`.
+
+### Sequence
+
+1. Mark the row `processing_status='processing'`.
+2. Send the image to Lovable AI Gateway (`google/gemini-2.5-flash`) with two prompts: a system prompt describing the doc-type taxonomy + a user prompt with a JSON schema to fill.
+3. Parse the JSON out of the response (handles ```` ```json ```` fenced blocks and bare objects).
+4. Compute `review_priority` from `overall_confidence` and `quality_flags`:
+   - `overall_confidence < 70` or any quality flag â†’ `high`
+   - `overall_confidence < 85` â†’ `medium`
+   - else â†’ `low`
+5. If `applicationData` was provided, run 5 validation rules (see below). Any `FAIL` bumps priority to `high`.
+6. Standardize address (uppercase, abbreviate `STREETâ†’ST` etc., flag valid/partial/invalid).
+7. Update the row with everything, `processing_status='completed'`.
+
+### Validation rules
+
+Implemented as TypeScript helpers in the same file:
+
+| Rule | Applies to | Logic |
+|---|---|---|
+| `name_match` | any doc with `applicationData` | `fuzzyNameMatch(extracted.person_name, application.parent_name)` â€” normalize lowercase + alphabetic + sorted tokens, then either exact match or â‰¥2 shared tokens. |
+| `address_match` | any doc with `applicationData` | `fuzzyAddressMatch(extracted.address_raw, application.address)` â€” normalize street-type abbreviations + alphanumeric, then substring or â‰¥3 shared tokens >2 chars. |
+| `date_freshness` | `utility_bill`, `lease_mortgage` | `(today - statement_date)` â‰¤ 60 days. |
+| `expiration_check` | `drivers_license`, `state_id`, `us_passport`, `permanent_resident_card` | `expiration_date > today`. |
+| `notary_required` | `affidavit` | `extracted.notary_present === true`. |
+
+Severity is `INFO` on pass, `WARN` or `FAIL` on miss â€” see the conditional in [process-document/index.ts:225-302](source:supabase/functions/process-document/index.ts#L225-L302).
+
+### Error handling
+
+- Gateway `429` â†’ `"Rate limit exceeded. Please try again later."` (500 response)
+- Gateway `402` â†’ `"API credits exhausted. Please add credits to continue."`
+- Any other gateway failure â†’ `"AI analysis failed: <body>"`
+- JSON parse error â†’ `"Failed to parse document analysis results"`
+
+No retries inside the function. The browser surfaces the error via `toast.error()` and lets the reviewer hit "Re-process".
+
+## `ai-reviewer-assist`
+
+[supabase/functions/ai-reviewer-assist/index.ts](source:supabase/functions/ai-reviewer-assist/index.ts) Â· 191 lines.
+
+Takes the *already-extracted* document data plus application data and produces a narrative recommendation for the reviewer. **Does not** call the DB.
+
+**Inputs:**
+
+```ts
+{ documentData: { doc_type, doc_type_confidence, classification_rationale,
+                   extracted_fields, validation_results, quality_flags,
+                   overall_confidence, ocr_text },
+  applicationData: { parent_name, child_name, address, application_number } }
+```
+
+**Output** (see [components/document-review.md](#components-document-review)):
+
+```ts
+{ success, summary, document_type_rationale, key_extracted_info[],
+  potential_issues[], recommendation: 'LIKELY_ACCEPTABLE' | 'LIKELY_REJECT' | 'NEEDS_REVIEW',
+  recommendation_confidence, recommendation_rationale, draft_audit_note }
+```
+
+The system prompt explicitly forbids auto-approval (see ADR-0003). If the gateway fails or JSON parsing fails, the function still returns 500 but with a `NEEDS_REVIEW` payload the UI can display.
+
+## Seeders
+
+Three demo-only functions, all idempotent-ish (they insert; they don't truncate).
+
+| Function | What it inserts |
+|---|---|
+| `seed-providers` | 4 test providers (Heritage Academy of Texas, Texas Educational Supply Co, etc.) â€” see [seed-providers/index.ts:9](source:supabase/functions/seed-providers/index.ts#L9) |
+| `seed-transactions` | A set of synthetic reimbursement transactions tied to applications + providers |
+| `seed-test-documents` | A set of synthetic document rows pointing at the fixture images under `src/assets/test-docs/` |
+
+These are intentionally callable without auth (`verify_jwt = false`). They should be deleted entirely before the project goes anywhere near real data.
+
+## Adding a new edge function
+
+1. Create `supabase/functions/<name>/index.ts` with a `serve()` handler. Always include the CORS preflight:
+
+   ```ts
+   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
+   ```
+2. If the browser needs to call it anonymously (demo only), add a `[functions.<name>]` block with `verify_jwt = false` to [supabase/config.toml](source:supabase/config.toml).
+3. `supabase functions deploy <name>` (or rely on `supabase start` picking it up locally).
+4. Document the contract here.
+
+</script>
+<script type="text/markdown" id="src-components-database">
+# Database
+
+> Postgres schema, RLS, and the `documents` Storage bucket. The source of truth is [supabase/migrations/](source:supabase/migrations/) â€” this doc is a guided tour.
+
+Last reviewed: 2026-05
+
+## Tables
+
+### `applications`
+
+Central object. One row per ESA application from a parent.
+
+Key columns: `id`, `application_number` (unique), `child_name`, `child_dob`, `parent_name`, `parent_email`, `address_*`, `address_standardized`, `status`, `priority`, `region`, `assigned_to`, `submitted_at`.
+
+Status: `submitted | pending_review | under_review | approved | denied | needs_more_info`. Set entirely by `applicationWorkflowService.updateApplicationStatus()` â€” see [components/services.md](#components-services).
+
+### `documents`
+
+Every uploaded document. Application docs and reimbursement-receipt docs share this table.
+
+Sections of the row:
+
+- **File:** `file_path`, `file_name`, `file_hash`, `file_size`, `mime_type`, `page_count`.
+- **Intake:** `intake_channel`, `intake_user_id`, `intake_timestamp`, `source_notes`.
+- **OCR:** `ocr_text`, `ocr_blocks` (jsonb), `ocr_processed_at`.
+- **Classification:** `doc_type` (enum), `doc_type_confidence`, `classification_rationale`.
+- **Extraction:** `extracted_fields` (jsonb), `extraction_processed_at`.
+- **Address validation:** `address_raw`, `address_standardized`, `address_validation_status` (enum), `address_validation_notes`.
+- **Quality:** `overall_confidence`, `quality_flags` (text[]), `review_priority` (enum).
+- **Validation:** `validation_results` (jsonb array).
+- **Processing status:** `processing_status` (`pending|processing|completed`), `processing_error`, started/completed timestamps.
+- **Review:** `status` (`pending_classification|pending_review|accepted|rejected|needs_more_info`), `reviewed_by`, `reviewed_at`, `review_notes`, `reason_code`.
+
+FK: `application_id â†’ applications.id ON DELETE SET NULL`. (A document can exist before being attached to an application â€” orphans are intentional.)
+
+### `document_decisions`
+
+Append-only history. Every accept/reject/needs_info action writes a row.
+
+Columns: `document_id` (FK), `decision` (enum `accept|reject|needs_info`), `reason_codes` (text[]), `reviewer_notes`, plus three snapshot jsonbs (`validation_results_snapshot`, `ai_assist_snapshot`, `extracted_fields_snapshot`), `reviewer_id`, `created_at`.
+
+Why the snapshots: see ADR-0003. If the AI changes later, an auditor reconstructs *what the reviewer saw* from the snapshot.
+
+### `eligibility_checklists`
+
+One row per application. The `items` jsonb is an array of `{ id, requirement, status, document_id, verified_at }`. Not heavily used in the UI yet.
+
+### `transactions`
+
+Reimbursement requests. Mirrors documents but for receipts.
+
+Status: `pending | approved | denied | under_review`. Audit fields: `audit_status`, `audit_batch_id`, `audit_findings`, `audited_by`, `audited_at`.
+
+The audit columns are independent of the regular review columns â€” a transaction can be `status='approved'` and `audit_status='selected_for_audit'` simultaneously.
+
+### `audit_batches`
+
+A sampled population for compliance audit. `random_seed`, `sample_size`, `sample_percentage` (default 10.00), date window, region. See [components/audit-sampling.md](#components-audit-sampling).
+
+### `providers`
+
+Schools, vendors, tutors. `compliance_checklist` is a jsonb array (not normalized).
+
+### `audit_log`
+
+Append-only event stream. `action` is a free-text verb (`document_accept`, `application_status_updated`, â€¦); `entity_type` + `entity_id` link to the affected row; `details` is jsonb. Every status-changing operation writes here. Treat as immutable â€” there are no `UPDATE` policies.
+
+## Enums
+
+Defined in the first migration ([supabase/migrations/20260106044913â€¦](source:supabase/migrations/20260106044913_6a149fd1-3b82-4bb4-9328-0c7b11d11ce9.sql#L1)):
+
+- `doc_classification_type` â€” 19 values, matches `DocumentType` in [src/types/index.ts:43](source:src/types/index.ts#L43).
+- `validation_status` â€” `valid | invalid | partial | not_found | pending`.
+- `review_priority` â€” `high | medium | low`.
+- `decision_type` â€” `accept | reject | needs_info`.
+
+When you add a doc type, you must add it in *three* places: the migration's enum, the TS type, and the `documentTypeLabels` map in [Documents.tsx:57](source:src/pages/Documents.tsx#L57).
+
+## RLS
+
+Every table has RLS enabled. **All policies are currently `USING (true)`** for both `authenticated` and `anon` roles. See [ADR-0004](#decisions-0004). The full policy list is in:
+
+- [20260106044913â€¦](source:supabase/migrations/20260106044913_6a149fd1-3b82-4bb4-9328-0c7b11d11ce9.sql#L196) â€” authenticated policies
+- [20260106050039â€¦](source:supabase/migrations/20260106050039_bdf29a49-9cd8-44d4-8b4c-b1769f69ab6a.sql) â€” anon policies
+
+## Storage
+
+One bucket: `documents`.
+
+- Private (not public).
+- 50 MB file size limit.
+- Mime allowlist: `application/pdf`, `image/jpeg`, `image/png`, `image/webp`, `image/tiff`.
+- Anon + authenticated SELECT/INSERT/UPDATE policies (same demo caveat as the tables).
+- Files at `uploads/{timestamp}_{safeName}`.
+
+## Triggers
+
+A single utility function `update_updated_at_column()` sets `NEW.updated_at = now()` on UPDATE. Wired up for `documents`, `applications`, `eligibility_checklists`, `transactions`, `audit_batches`, `providers`.
+
+## Migrations
+
+| File | Adds |
+|---|---|
+| `20260106044913_â€¦sql` | Enums, `documents`, `document_decisions`, `applications`, `eligibility_checklists`, `audit_log`, RLS, storage bucket, triggers. |
+| `20260106050039_â€¦sql` | Anon policies for the demo. |
+| `20260108201909_â€¦sql` | `transactions`, `audit_batches`. |
+| `20260108215655_â€¦sql` | `providers`. |
+
+After editing the schema, regenerate the TS types: `supabase gen types typescript --local > src/integrations/supabase/types.ts`.
+
+For per-column defaults, defaults, and types, see [reference/database-schema.md](#reference-database-schema).
+
+</script>
+<script type="text/markdown" id="src-reference-configuration">
+# Configuration reference
+
+> Every config knob the app reads. Treat as a lookup, not a read-through.
+
+Last reviewed: 2026-05
+
+## Build / dev (`vite.config.ts`)
+
+| Setting | Default | Why |
+|---|---|---|
+| `server.host` | `"::"` (any IPv6, also matches IPv4) | Lets WSL / VM hosts reach the dev server. Don't change unless you need to bind one interface only. |
+| `server.port` | `8080` | Repo-wide convention. Matches `.claude/commands/start-server.md` and `restart-server.md`. |
+| `plugins` | `[react(), componentTagger() (dev only)]` | `componentTagger` is the Lovable element inspector â€” only loaded in dev mode. |
+| `resolve.alias['@']` | `path.resolve(__dirname, './src')` | Used everywhere as `@/components`, `@/hooks`, â€¦. Mirror in `tsconfig.json` if you change it. |
+
+Source: [vite.config.ts](source:vite.config.ts).
+
+## TypeScript
+
+Three configs:
+
+| File | Purpose |
+|---|---|
+| `tsconfig.json` | Root; references the two below. |
+| `tsconfig.app.json` | Browser code under `src/`. Strict mode. |
+| `tsconfig.node.json` | `vite.config.ts` itself (Node target). |
+
+`@/*` path alias is declared in `tsconfig.json` so editors resolve it.
+
+## Tailwind / theming (`tailwind.config.ts`)
+
+The theme uses HSL custom properties so dark/light + the gov-style theme can swap at runtime. Tokens defined:
+
+| Token | Use |
+|---|---|
+| `primary`, `secondary`, `accent`, `muted`, `destructive` | Standard shadcn tokens. |
+| `success`, `warning`, `info`, `gold` | Status indicators. Use these â€” never bare color literals â€” in any new chart or badge so theming stays consistent. |
+| `sidebar.*` | A whole separate palette for the sidebar (slightly darker neutrals). |
+
+Animations defined: `fade-in`, `slide-in-right`, `pulse-soft`, `shimmer`, plus the two shadcn `accordion` ones. Box-shadow tokens: `gov`, `gov-md`, `gov-lg` (subtle, rectangular â€” matches the gov-style aesthetic).
+
+Fonts: `sans` â†’ `"Source Sans 3"` â†’ `"Inter"` â†’ system; `heading` â†’ `"Inter"` â†’ system.
+
+Source: [tailwind.config.ts](source:tailwind.config.ts).
+
+## PostCSS / ESLint
+
+- [postcss.config.js](source:postcss.config.js) â€” standard Tailwind + autoprefixer.
+- [eslint.config.js](source:eslint.config.js) â€” `typescript-eslint`, `react-hooks`, `react-refresh`. Run with `npm run lint`.
+
+## shadcn (`components.json`)
+
+[components.json](source:components.json) tells `shadcn-ui` where to drop generated components. Don't hand-edit files under `src/components/ui/` â€” regenerate.
+
+## Supabase (`supabase/config.toml`)
+
+Project-level config. Today it only sets `verify_jwt = false` for each function. See [reference/environment.md](#reference-environment) for runtime-level Supabase config (ports, secrets).
+
+## Claude Code commands
+
+Two slash commands ship with this repo:
+
+- [.claude/commands/start-server.md](source:.claude/commands/start-server.md) â€” bring Docker + Supabase + Vite up.
+- [.claude/commands/restart-server.md](source:.claude/commands/restart-server.md) â€” restart Vite (with `--full`: also restart Supabase).
+
+</script>
+<script type="text/markdown" id="src-reference-environment">
+# Environment & secrets
+
+> What you need set, where, to run the app. Local dev is fully bundled in the repo (Docker + supabase CLI in `.bin/`); only the AI key is missing by default.
+
+Last reviewed: 2026-05
+
+## Frontend (Vite)
+
+Read at build time via `import.meta.env.*`. Both have local-dev defaults so a fresh checkout works without an `.env` file.
+
+| Variable | Default | Where read | Notes |
+|---|---|---|---|
+| `VITE_SUPABASE_URL` | `http://127.0.0.1:54321` | [src/integrations/supabase/client.ts:7](source:src/integrations/supabase/client.ts#L7) | Override to point at a remote Supabase project. |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH` (well-known local-dev key) | [src/integrations/supabase/client.ts:9](source:src/integrations/supabase/client.ts#L9) | Anon key. Safe to commit only because it's the well-known local default â€” replace before any non-local deploy. |
+
+To override locally, create a `.env.local` at the repo root:
+
+```
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=<anon key from project settings>
+```
+
+`.env.local` is ignored by the `.gitignore`'s `*.local` rule.
+
+## Edge functions (Deno)
+
+Read at function runtime via `Deno.env.get`.
+
+| Variable | Default | Where read | What happens if missing |
+|---|---|---|---|
+| `LOVABLE_API_KEY` | none â€” **required** | [process-document/index.ts:67](source:supabase/functions/process-document/index.ts#L67), [ai-reviewer-assist/index.ts:38](source:supabase/functions/ai-reviewer-assist/index.ts#L38) | The function returns `500` with `LOVABLE_API_KEY is not configured`. UI shows a manual-review fallback. |
+| `SUPABASE_URL` | auto-injected by the Supabase platform | [process-document/index.ts:68](source:supabase/functions/process-document/index.ts#L68) | DB update fails. |
+| `SUPABASE_SERVICE_ROLE_KEY` | auto-injected by the Supabase platform | [process-document/index.ts:69](source:supabase/functions/process-document/index.ts#L69) | DB update fails. |
+
+Set the AI key locally:
+
+```sh
+supabase secrets set LOVABLE_API_KEY=lov_xxxxxxxxxxxxxxxx
+```
+
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are populated automatically by the platform for both local and hosted runtimes â€” don't set them by hand.
+
+## Local Supabase stack ports
+
+Brought up by `./.bin/supabase.exe start`. Default ports (override in `supabase/config.toml` if they clash):
+
+| Service | URL |
+|---|---|
+| API gateway (PostgREST + Auth + Storage + Edge functions) | http://127.0.0.1:54321 |
+| Postgres | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` |
+| Studio | http://127.0.0.1:54323 |
+| Inbucket (catches local auth emails) | http://127.0.0.1:54324 |
+
+## Docker
+
+The Supabase stack runs as containers named `supabase_*`. **Do not** touch other containers when restarting â€” the `restart-server` command is explicit about this. If port 54321/2/3 is taken, find the holder with `docker ps` rather than `Stop-Process`.
+
+## Function-level config
+
+[supabase/config.toml](source:supabase/config.toml):
+
+```toml
+project_id = "hrhqighzfigqirfbgubq"
+
+[functions.process-document]      verify_jwt = false
+[functions.ai-reviewer-assist]    verify_jwt = false
+[functions.seed-test-documents]   verify_jwt = false
+[functions.seed-transactions]     verify_jwt = false
+[functions.seed-providers]        verify_jwt = false
+```
+
+Every function has `verify_jwt = false` for the demo. Reverse all of these before going beyond local dev â€” see [ADR-0004](#decisions-0004).
+
+## Tooling versions
+
+| Tool | Version known to work |
+|---|---|
+| Node | 18+ |
+| npm | matches Node |
+| Bun | also works â€” `bun.lockb` and `bun.lock` are checked in. Either `bun install` or `npm install` is fine. |
+| Docker Desktop | latest stable |
+| Supabase CLI | bundled at `.bin/supabase.exe` |
+
+The bundled Supabase CLI binary is Windows-only. On macOS/Linux, install via Homebrew (`brew install supabase/tap/supabase`) and substitute `supabase` for `./.bin/supabase.exe` in the slash commands.
+
+</script>
+<script type="text/markdown" id="src-reference-database-schema">
+# Database schema reference
+
+> Every table, every column. Use as a lookup. Source of truth is [supabase/migrations/](source:supabase/migrations/).
+
+Last reviewed: 2026-05
+
+For an *overview* and the philosophy (rollup rules, RLS posture, etc.) read [components/database.md](#components-database) first.
+
+## Enums
+
+| Enum | Values |
+|---|---|
+| `doc_classification_type` | `utility_bill`, `lease_mortgage`, `drivers_license`, `state_id`, `voter_registration`, `government_letter`, `affidavit`, `irs_transcript`, `w2`, `pay_stub`, `iep_504`, `birth_certificate`, `naturalization_cert`, `consular_report`, `us_passport`, `permanent_resident_card`, `immigration_order`, `dhs_documentation`, `other` |
+| `validation_status` | `valid`, `invalid`, `partial`, `not_found`, `pending` |
+| `review_priority` | `high`, `medium`, `low` |
+| `decision_type` | `accept`, `reject`, `needs_info` |
+
+## `applications`
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` | PK |
+| `application_number` | text |  | UNIQUE |
+| `child_name` | text |  | required |
+| `child_dob` | date |  |  |
+| `parent_name` | text |  | required |
+| `parent_email` | text |  |  |
+| `address_street1` | text |  |  |
+| `address_street2` | text |  |  |
+| `address_city` | text |  |  |
+| `address_state` | text |  |  |
+| `address_zip` | text |  |  |
+| `address_standardized` | text |  |  |
+| `status` | text | `'pending_review'` | See [Applications](#components-applications) |
+| `priority` | text | `'medium'` | `low|medium|high|urgent` |
+| `region` | text |  |  |
+| `assigned_to` | uuid |  | FK to a future `users` table (not modeled yet) |
+| `submitted_at` | timestamptz | `now()` |  |
+| `created_at` | timestamptz | `now()` |  |
+| `updated_at` | timestamptz | `now()` | Touched by trigger on UPDATE |
+
+## `documents`
+
+Big table â€” grouped by section.
+
+### File / intake
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` |  |
+| `application_id` | uuid |  | FK â†’ `applications.id ON DELETE SET NULL` |
+| `file_name` | text |  | required |
+| `file_path` | text |  | required, `uploads/{ts}_{safeName}` |
+| `file_hash` | text |  | Not currently set by the upload path; reserved for dedup |
+| `file_size` | int |  | bytes |
+| `mime_type` | text |  | required |
+| `page_count` | int | `1` |  |
+| `intake_channel` | text | `'portal_upload'` | `portal_upload | email | manual_scan | bulk_upload` |
+| `intake_user_id` | uuid |  |  |
+| `intake_timestamp` | timestamptz | `now()` |  |
+| `source_notes` | text |  |  |
+
+### OCR / classification / extraction
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `ocr_text` | text |  | Full OCR result |
+| `ocr_blocks` | jsonb |  | Per-block bounding boxes (not currently populated) |
+| `ocr_processed_at` | timestamptz |  |  |
+| `doc_type` | `doc_classification_type` |  | Predicted by AI |
+| `doc_type_confidence` | int |  | 0â€“100 |
+| `classification_rationale` | text |  | One-line AI explanation |
+| `classification_processed_at` | timestamptz |  |  |
+| `extracted_fields` | jsonb | `'{}'` | `{ field_name: { value, confidence, source_snippet } }` |
+| `extraction_processed_at` | timestamptz |  |  |
+
+### Address validation
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `address_raw` | text |  | As extracted |
+| `address_standardized` | text |  | Normalized by `standardizeAddress()` in `process-document` |
+| `address_validation_status` | `validation_status` | `'pending'` | `valid|invalid|partial` |
+| `address_validation_notes` | text |  |  |
+
+### Quality / validation
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `overall_confidence` | int |  | 0â€“100 |
+| `quality_flags` | text[] | `'{}'` | `LOW_IMAGE_QUALITY`, `BLURRY_TEXT`, `MISSING_PAGES_SUSPECTED`, `CROPPED_TEXT`, `HANDWRITING_DETECTED` |
+| `review_priority` | `review_priority` | `'medium'` | Set by `process-document` based on confidence + flags |
+| `validation_results` | jsonb | `'[]'` | Array of `{ rule_id, rule_name, pass_fail, severity, explanation, evidence }` |
+
+### Processing & review
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `processing_status` | text | `'pending'` | `pending|processing|completed|failed` |
+| `processing_error` | text |  |  |
+| `processing_started_at` | timestamptz |  |  |
+| `processing_completed_at` | timestamptz |  |  |
+| `status` | text | `'pending_review'` | `pending_classification|pending_review|accepted|rejected|needs_more_info` |
+| `reviewed_by` | uuid |  |  |
+| `reviewed_at` | timestamptz |  |  |
+| `review_notes` | text |  |  |
+| `reason_code` | text |  | First code from `document_decisions.reason_codes` |
+| `page_images` | jsonb | `'[]'` | Reserved for per-page thumbnails |
+| `version_history` | jsonb | `'[]'` | Reserved |
+| `created_at` / `updated_at` | timestamptz | `now()` | Trigger maintains `updated_at` |
+
+## `document_decisions`
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` |  |
+| `document_id` | uuid |  | FK â†’ `documents.id ON DELETE CASCADE` |
+| `decision` | `decision_type` |  | `accept|reject|needs_info` |
+| `reason_codes` | text[] | `'{}'` |  |
+| `reviewer_notes` | text |  |  |
+| `validation_results_snapshot` | jsonb |  | What the reviewer saw |
+| `ai_assist_snapshot` | jsonb |  | What the AI said |
+| `extracted_fields_snapshot` | jsonb |  | Extracted fields at decision time |
+| `reviewer_id` | uuid |  |  |
+| `created_at` | timestamptz | `now()` |  |
+
+Append-only (no UPDATE policy).
+
+## `transactions`
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` |  |
+| `application_id` | uuid |  | FK â†’ `applications.id` |
+| `amount` | decimal(10,2) |  | required |
+| `category` | text |  | required; see [Transactions](#components-transactions) |
+| `provider_name` | text |  | required |
+| `provider_id` | text |  | Loosely connected to `providers.id` (string, not FK) |
+| `description` | text |  |  |
+| `request_date` | date | `CURRENT_DATE` |  |
+| `status` | text | `'pending'` | `pending|approved|denied|under_review` |
+| `receipt_file_path` | text |  |  |
+| `receipt_file_name` | text |  |  |
+| `receipt_mime_type` | text |  |  |
+| `receipt_confidence` | int |  | 0â€“100 |
+| `receipt_extracted_fields` | jsonb | `'{}'` |  |
+| `receipt_validation_results` | jsonb | `'[]'` |  |
+| `receipt_quality_flags` | text[] | `'{}'` |  |
+| `reviewed_by` | uuid |  |  |
+| `reviewed_at` | timestamptz |  |  |
+| `review_notes` | text |  |  |
+| `reason_code` | text |  |  |
+| `audit_status` | text | `'not_audited'` | `not_audited|selected_for_audit|audited` |
+| `audit_batch_id` | uuid |  | Soft FK to `audit_batches.id` |
+| `audit_findings` | jsonb | `'[]'` |  |
+| `audited_by` | uuid |  |  |
+| `audited_at` | timestamptz |  |  |
+| `created_at` / `updated_at` | timestamptz | `now()` |  |
+
+## `audit_batches`
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` |  |
+| `batch_number` | text |  | UNIQUE, e.g. `AUDIT-2026-Q2-001` |
+| `created_by` | uuid |  |  |
+| `population_start_date` | date |  | required |
+| `population_end_date` | date |  | required |
+| `region` | text | `'All Regions'` |  |
+| `total_population` | int |  | required |
+| `sample_size` | int |  | required |
+| `sample_percentage` | decimal(5,2) | `10.00` |  |
+| `random_seed` | text |  | Currently `seed-{timestamp}` |
+| `status` | text | `'pending'` | `pending|in_progress|completed` |
+| `completed_at` | timestamptz |  |  |
+| `created_at` / `updated_at` | timestamptz | `now()` |  |
+
+## `providers`
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` |  |
+| `name` | text |  | required |
+| `type` | text |  | required, e.g. "Private School", "Curriculum Provider" |
+| `status` | text | `'pending_review'` | `active|suspended|pending_review|inactive` |
+| `address_*` | text |  |  |
+| `contact_email` | text |  |  |
+| `contact_phone` | text |  |  |
+| `website` | text |  |  |
+| `accreditation_status` | text |  |  |
+| `accreditation_expiry` | date |  |  |
+| `last_audit_date` | date |  |  |
+| `compliance_checklist` | jsonb | `'[]'` | Array of `{ id, requirement, status, verified_at }` |
+| `total_transactions` | int | `0` | Snapshot â€” not auto-updated |
+| `total_amount` | numeric | `0` | Snapshot â€” not auto-updated |
+| `created_at` / `updated_at` | timestamptz | `now()` |  |
+
+## `eligibility_checklists`
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` |  |
+| `application_id` | uuid |  | FK â†’ `applications.id ON DELETE CASCADE` |
+| `items` | jsonb | `'[]'` | Checklist items |
+| `completed_at` | timestamptz |  |  |
+| `completed_by` | uuid |  |  |
+| `created_at` / `updated_at` | timestamptz | `now()` |  |
+
+## `audit_log`
+
+| Column | Type | Default | Notes |
+|---|---|---|---|
+| `id` | uuid | `gen_random_uuid()` |  |
+| `timestamp` | timestamptz | `now()` |  |
+| `user_id` | uuid |  |  |
+| `user_name` | text |  |  |
+| `action` | text |  | required, free-text verb |
+| `entity_type` | text |  | required, e.g. `document`, `application` |
+| `entity_id` | uuid |  | The affected row |
+| `details` | jsonb | `'{}'` | Whatever context the caller wants |
+| `ip_address` | text |  | Not currently populated |
+
+Append-only â€” no UPDATE policy. Treat as a permanent ledger.
+
+</script>
+<script type="text/markdown" id="src-reference-tuning">
+# Tuning knobs, thresholds, magic numbers
+
+> Every number in the code that "could have been something else." Each entry has a default, a rationale, and a link to where it's consumed.
+
+Last reviewed: 2026-05
+
+## AI pipeline
+
+### Model
+
+| Knob | Default | Rationale | Where |
+|---|---|---|---|
+| AI model | `google/gemini-2.5-flash` | Fast, cheap, multimodal. Quality has been acceptable on test fixtures. Pro variant ~2Ã— cost and latency. | [process-document/index.ts:163](source:supabase/functions/process-document/index.ts#L163), [ai-reviewer-assist/index.ts:104](source:supabase/functions/ai-reviewer-assist/index.ts#L104) |
+| `max_tokens` (process-document) | `4096` | Enough for full OCR + extracted fields JSON; no documents have been observed to overflow. Raise if you start truncating receipts with long line-items. | [process-document/index.ts:179](source:supabase/functions/process-document/index.ts#L179) |
+| `max_tokens` (ai-reviewer-assist) | _unset_ (provider default) | Recommendation is short â€” no need to cap. | [ai-reviewer-assist/index.ts:103](source:supabase/functions/ai-reviewer-assist/index.ts#L103) |
+
+### Review-priority thresholds
+
+Set in `process-document` after each extraction. Used by the Documents list to sort the reviewer queue.
+
+| Condition | Result |
+|---|---|
+| `overall_confidence < 70` OR any quality flag | `high` |
+| `overall_confidence < 85` | `medium` |
+| else | `low` |
+| any validation rule `FAIL` | upgrades to `high` |
+| any validation rule `WARN` AND current is `low` | upgrades to `medium` |
+
+(see [process-document/index.ts:218-302](source:supabase/functions/process-document/index.ts#L218-L302))
+
+70 / 85 were chosen by eyeballing test-fixture outputs â€” they're not statistically derived. Re-evaluate once you have ground-truth labels.
+
+## Validation rules
+
+| Rule | Threshold | Why | Where |
+|---|---|---|---|
+| `date_freshness` | `â‰¤ 60 days` since `statement_date` | Texas ESA program requires recent proof-of-residency. 60 days matches the policy wording. | [process-document/index.ts:258](source:supabase/functions/process-document/index.ts#L258) |
+| `expiration_check` | `expiration_date > today` | A document is valid if not yet expired. No grace period. | [process-document/index.ts:440](source:supabase/functions/process-document/index.ts#L440) |
+| `name_match` | exact normalized match, OR â‰¥2 shared tokens, OR (single-token name fully matched) | Handles middle-name omissions, hyphenated names, capitalization. Rejects unrelated names. | [process-document/index.ts:372](source:supabase/functions/process-document/index.ts#L372) |
+| `address_match` | substring match either direction OR â‰¥3 shared tokens (length >2) | Normalizes street-type abbreviations (`STREETâ†’ST` etc.). 3 tokens Ã— >2 chars filters out "TX" + "USA" coincidences. | [process-document/index.ts:393](source:supabase/functions/process-document/index.ts#L393) |
+| `notary_required` | `extracted.notary_present === true` | Affidavits of residency must be notarized. Detection is heuristic â€” if it misses, reviewer overrides. | [process-document/index.ts:283](source:supabase/functions/process-document/index.ts#L283) |
+
+## Storage
+
+| Knob | Default | Why | Where |
+|---|---|---|---|
+| Bucket file-size limit | 50 MB | Most scanned documents fit. Some multi-page PDFs may push close â€” raise if you start seeing rejects. | [migration L50](source:supabase/migrations/20260106044913_6a149fd1-3b82-4bb4-9328-0c7b11d11ce9.sql#L50) |
+| Mime allowlist | `application/pdf`, `image/jpeg`, `image/png`, `image/webp`, `image/tiff` | Covers every input we've seen. Reject everything else at the bucket level so weird files don't reach the AI. | [migration L51](source:supabase/migrations/20260106044913_6a149fd1-3b82-4bb4-9328-0c7b11d11ce9.sql#L51) |
+
+## Sampling
+
+| Knob | Default | Why | Where |
+|---|---|---|---|
+| Audit sample percentage | `10.00` | Matches statute. Encoded as both an `audit_batches.sample_percentage` default and a hardcoded `0.1` in the batch-creation logic. | migration L42, [AuditSampling.tsx:166](source:src/pages/AuditSampling.tsx#L166) |
+| Population window | last 90 days | Default when creating a batch through the UI. The DB allows any range. | [AuditSampling.tsx:174](source:src/pages/AuditSampling.tsx#L174) |
+
+âš ï¸ The "random" selection is `.limit(sampleSize)` with no `.order()` â€” it's not random in practice. Fix before this batch is used for a real audit.
+
+## Frontend
+
+| Knob | Default | Why | Where |
+|---|---|---|---|
+| Dashboard refresh interval | 30 s | Reviewers expect counts to feel live without being noisy. | [Dashboard.tsx:61](source:src/pages/Dashboard.tsx#L61) |
+| Min password length | 6 chars | Supabase default. Bump if you ever ship to real users. | [Auth.tsx:38](source:src/pages/Auth.tsx#L38) |
+| Sidebar widths | `w-16` collapsed / `w-64` expanded | Standard shadcn-ish dimensions. | [Sidebar.tsx:80](source:src/components/layout/Sidebar.tsx#L80) |
+| Sidebar badge counts | `47` (Applications), `23` (Document Review) | **Hardcoded placeholders** â€” not live counts. Wire these up to `getDashboardMetrics()` before pilot. | [Sidebar.tsx:30](source:src/components/layout/Sidebar.tsx#L30) |
+
+## TanStack Query
+
+| Knob | Default | Why | Where |
+|---|---|---|---|
+| `staleTime`, `cacheTime`, retry | provider defaults | The `QueryClient` is created with `new QueryClient()` â€” no overrides. Most pages don't use it. Set explicitly if you start relying on cache invalidation. | [App.tsx:23](source:src/App.tsx#L23) |
+
+## Auth
+
+| Knob | Default | Why | Where |
+|---|---|---|---|
+| Session persistence | `localStorage` | Survives page reloads. | [client.ts:16](source:src/integrations/supabase/client.ts#L16) |
+| `persistSession` | `true` |  | same |
+| `autoRefreshToken` | `true` | Refreshes silently before expiry. | same |
+| Sign-up redirect | `${window.location.origin}/` | Confirmation-email link lands on the dashboard. | [useAuth.tsx:51](source:src/hooks/useAuth.tsx#L51) |
+
+</script>
+<script type="text/markdown" id="src-decisions-0001">
+# ADR-0001 â€” Supabase as the backend
+
+**Status:** Accepted Â· **Date:** 2026-01
+
+## Context
+
+We needed Postgres + auth + object storage + a way to safely call an LLM API server-side. The team has more frontend experience than backend ops.
+
+## Decision
+
+Adopt Supabase as a single hosted backend. Run it locally via the Supabase CLI (Docker stack) and treat the same project shape as the eventual hosted deployment. All schema lives in [supabase/migrations/](source:supabase/migrations/) and is replayed on `supabase start`.
+
+## Consequences
+
+- âœ… One service to operate. RLS policies, storage buckets, and Edge Functions live in the same project.
+- âœ… Generated TypeScript types ([src/integrations/supabase/types.ts](source:src/integrations/supabase/types.ts)) keep the frontend type-safe against the real schema.
+- âœ… Edge Functions are the natural place for the AI key (browser never sees it).
+- âš ï¸ Coupled to Supabase's auth model, storage model, and Edge Function runtime (Deno). Swapping out is a real port.
+- âš ï¸ Local dev requires Docker â€” we ship the CLI binary in `.bin/` to make this less painful.
+
+</script>
+<script type="text/markdown" id="src-decisions-0002">
+# ADR-0002 â€” Lovable AI Gateway for vision + extraction
+
+**Status:** Accepted Â· **Date:** 2026-01
+
+## Context
+
+The product needs vision OCR + classification + structured field extraction on every uploaded document. We didn't want to manage credentials for multiple model providers, and we wanted an OpenAI-compatible chat API so we can swap models with a string change.
+
+## Decision
+
+Call the Lovable AI Gateway at `https://ai.gateway.lovable.dev/v1/chat/completions` from the `process-document` and `ai-reviewer-assist` edge functions. Default model: `google/gemini-2.5-flash` (fast + cheap + multimodal).
+
+The single secret `LOVABLE_API_KEY` is read from edge-function env (`Deno.env.get`). The browser never sees it.
+
+## Consequences
+
+- âœ… Provider-agnostic call site. Changing `model` flips between Gemini / Claude / OpenAI without code changes elsewhere.
+- âœ… One vendor relationship and one bill.
+- âš ï¸ Gateway availability is on the critical path. Both edge functions return useful fallbacks (`NEEDS_REVIEW` recommendation, manual-review prompt) on 4xx/5xx â€” see `ai-reviewer-assist/index.ts:160`.
+- âš ï¸ Rate-limit (`429`) and credit-exhausted (`402`) responses surface as user-visible errors. Pre-production: needs a small retry/back-off and a banner.
+- âš ï¸ Choosing `gemini-2.5-flash` is a quality/cost trade. Bumping to `gemini-2.5-pro` is one string change but will roughly double the per-doc cost and latency. Re-evaluate when confidence scores drop or false-classification rates rise.
+
+</script>
+<script type="text/markdown" id="src-decisions-0003">
+# ADR-0003 â€” Human-in-the-loop; AI is advisory only
+
+**Status:** Accepted Â· **Date:** 2026-01
+
+## Context
+
+ESA compliance decisions affect families and providers and are audited. A false approve or false deny has legal and political consequences. We will not auto-decide.
+
+## Decision
+
+The AI produces a *recommendation* (`LIKELY_ACCEPTABLE` / `LIKELY_REJECT` / `NEEDS_REVIEW`) and a draft audit note. A reviewer must click accept / reject / needs_info; only then does `document_decisions` get a row and the application status change.
+
+This is enforced at three layers:
+
+1. **Prompt.** The reviewer-assist system prompt ([ai-reviewer-assist/index.ts:53](source:supabase/functions/ai-reviewer-assist/index.ts#L53)) says explicitly *"recommendations are advisory only. Human reviewers make all final decisions. Never auto-approve documents"*.
+2. **Code.** No code path writes to `document_decisions` without a reviewer action.
+3. **Schema.** `document_decisions.decision` is an enum of `accept | reject | needs_info` recorded with the reviewer's notes, snapshotted AI output, and validation results â€” so an auditor can reconstruct *what the reviewer saw* at decision time.
+
+## Consequences
+
+- âœ… Defensible audit trail. Each decision row carries `ai_assist_snapshot` and `validation_results_snapshot`.
+- âœ… Bugs in the AI pipeline downgrade to quality issues, not compliance incidents.
+- âš ï¸ Reviewer throughput is the bottleneck â€” measure it.
+- âš ï¸ Two reviewers acting on the same document simultaneously can race the rollup (`updateApplicationStatus`). Acceptable today because each reviewer sees the row's current status before clicking, and the rollup is deterministic from final state. Re-evaluate if the team grows past ~4 concurrent reviewers.
+
+</script>
+<script type="text/markdown" id="src-decisions-0004">
+# ADR-0004 â€” Permissive RLS for the demo build
+
+**Status:** Accepted, temporary Â· **Date:** 2026-01 Â· **Reverse before:** any non-local deployment
+
+## Context
+
+The product is in demo / pre-pilot. We want stakeholders to click around without us provisioning per-user data slices, and we want the seed functions and the `/auth`-less screenshots to work.
+
+## Decision
+
+RLS is **enabled** on every table â€” but every policy is `USING (true)` for both `authenticated` and `anon`. Storage has the same shape. Edge functions have `verify_jwt = false` in [supabase/config.toml](source:supabase/config.toml).
+
+See the policy block in the first migration ([supabase/migrations/20260106044913â€¦](source:supabase/migrations/20260106044913_6a149fd1-3b82-4bb4-9328-0c7b11d11ce9.sql#L196)) and the anon-grants migration ([20260106050039â€¦](source:supabase/migrations/20260106050039_bdf29a49-9cd8-44d4-8b4c-b1769f69ab6a.sql)).
+
+## Consequences
+
+- âœ… Demo just works; no per-user setup.
+- âœ… Seeders (`seed-providers`, `seed-transactions`, `seed-test-documents`) can run from the browser.
+- âŒ Anyone with the project URL + anon key can read every application, document, transaction, and audit log. This is fine for synthetic demo data only.
+- âŒ Edge functions are not authenticated. Anyone can invoke them.
+
+## Reversal plan (before pilot)
+
+1. Replace every `USING (true)` policy with a real predicate (probably `auth.uid() = applications.assigned_to` or a role-scoped function).
+2. Drop the `Allow anonymous *` policies.
+3. Set `verify_jwt = true` for `process-document` and `ai-reviewer-assist`. Remove the seed functions entirely.
+4. Verify the frontend still works end-to-end with a real signed-in user.
+
+Owner of the reversal: TBD. Tracked nowhere yet â€” file a ticket before the next deployment.
+
+</script>
+
+
+<script>
+mermaid.initialize({ startOnLoad: false, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
+
+const sections = [{"title":"Surface â€” README","id":"README","group":"Start here"},{"title":"Architecture","id":"architecture","group":"Start here"},{"title":"Frontend app shell","id":"components-frontend-app","group":"Components"},{"title":"Auth","id":"components-auth","group":"Components"},{"title":"Dashboard","id":"components-dashboard","group":"Components"},{"title":"Applications","id":"components-applications","group":"Components"},{"title":"Documents list","id":"components-documents","group":"Components"},{"title":"Document Review","id":"components-document-review","group":"Components"},{"title":"Transactions","id":"components-transactions","group":"Components"},{"title":"Audit Sampling","id":"components-audit-sampling","group":"Components"},{"title":"Providers","id":"components-providers","group":"Components"},{"title":"Reports","id":"components-reports","group":"Components"},{"title":"Ancillary pages","id":"components-ancillary-pages","group":"Components"},{"title":"Services layer","id":"components-services","group":"Components"},{"title":"Edge functions","id":"components-edge-functions","group":"Components"},{"title":"Database","id":"components-database","group":"Components"},{"title":"Configuration","id":"reference-configuration","group":"Reference"},{"title":"Environment \u0026 secrets","id":"reference-environment","group":"Reference"},{"title":"Database schema","id":"reference-database-schema","group":"Reference"},{"title":"Tuning knobs","id":"reference-tuning","group":"Reference"},{"title":"ADR-0001 â€” Supabase backend","id":"decisions-0001","group":"Decisions (ADRs)"},{"title":"ADR-0002 â€” AI Gateway","id":"decisions-0002","group":"Decisions (ADRs)"},{"title":"ADR-0003 â€” Human in the loop","id":"decisions-0003","group":"Decisions (ADRs)"},{"title":"ADR-0004 â€” Permissive RLS","id":"decisions-0004","group":"Decisions (ADRs)"}];
+
+function renderSection(id) {
+  const s = sections.find(x => x.id === id) || sections[0];
+  const md = document.getElementById('src-' + s.id).textContent;
+
+  // Custom renderer: open external/source links in new tab + style source links.
+  const renderer = new marked.Renderer();
+  const baseLink = renderer.link.bind(renderer);
+  renderer.link = (href, title, text) => {
+    if (typeof href === 'object') { return baseLink(href, title, text); }
+    if (href && href.startsWith('source:')) {
+      const path = href.slice('source:'.length);
+      return '<a class="source-link" href="#' + s.id + '" data-source="' + path + '" title="' + path + '">' + text + '</a>';
+    }
+    return baseLink(href, title, text);
+  };
+
+  let html = marked.parse(md, { renderer, gfm: true, breaks: false });
+  // promote `mermaid blocks to <div class="mermaid">
+  html = html.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, (m, body) => {
+    const decoded = body.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+    return '<div class="mermaid">' + decoded + '</div>';
+  });
+
+  document.getElementById('article').innerHTML = html;
+  document.getElementById('crumb').textContent = s.group + ' â€” ' + s.title;
+
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.target === s.id));
+
+  // (re)render mermaid in the new DOM
+  mermaid.run({ nodes: document.querySelectorAll('.mermaid') });
+
+  // scroll back to top of article
+  document.querySelector('main').scrollTop = 0;
+}
+
+function routeFromHash() {
+  const id = (location.hash || '#').slice(1) || sections[0].id;
+  // hash may include sub-anchor (#section-id-then-heading-slug) â€” only first dash-segment is our id
+  const found = sections.find(s => id === s.id) || sections.find(s => id.startsWith(s.id + '-'));
+  if (found) {
+    renderSection(found.id);
+    // scroll to sub-anchor if any
+    const sub = id.slice(found.id.length + 1);
+    if (sub) {
+      setTimeout(() => {
+        const el = [...document.querySelectorAll('h1,h2,h3,h4')].find(h => slugify(h.textContent) === sub);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+  } else {
+    renderSection(sections[0].id);
+  }
+}
+
+function slugify(s) {
+  return s.toLowerCase().replace(/[^a-z0-9 -]/g,'').trim().replace(/\s+/g,'-');
+}
+
+window.addEventListener('hashchange', routeFromHash);
+routeFromHash();
+</script>
+</body>
+</html>
